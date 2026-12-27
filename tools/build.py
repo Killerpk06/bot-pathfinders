@@ -129,7 +129,7 @@ text('C4', 27.0, 9.3, .8); text('C3', 30.4, 10.1, .8)
 # ---- silkscreen ----
 line(CX-14.28,7.4,CX-14.28,CY+25.475); line(CX-14.28,CY+25.475,CX+14.23,CY+25.475); line(CX+14.23,CY+25.475,CX+14.23,CY-25.475); line(7.6,CY-25.475,CX+14.23,CY-25.475)
 text('ESP32 30-pin', 21, 22, 1.3); text('USB THIS END', 21, 7, 1.1); text('ANTENNA THIS END', 21, 51, 1.1)
-text('PATHFINDERS', 21, 15.5, 1.5, th=.25); text('racebot carrier v4.3', 21, 18.6, 1.0)
+text('PATHFINDERS', 21, 15.5, 1.5, th=.25); text('racebot carrier v4.4', 21, 18.6, 1.0)
 for k, n in enumerate(['-','+','-','+']): text(n, 51.6, 19.4+7*k+(1.6 if k else 1.9), 1.5, th=.25)
 text('SWITCH', 48.9, 15.6, .9); text('SWITCH', 51.0, 13.6, .9, pcbnew.B_SilkS)
 text('RIGHT', 55.4, 46.6, .9); text('LEFT', 54.9, 50.6, .9)
@@ -149,7 +149,7 @@ for w, t in enumerate(['SIG','V+','GND']): text(t, 7.2 if w < 1 else 8.0, 82.0+2
 text('SERVOS', 15.3, 78.4, 1.0)
 text('RGB', 3.4, 47.0, 1.0); text('5V G TX RX', 3.9, 33.6, .8); text('R', 5.4, 38.0, .8); text('-', 5.4, 40.3, .8); text('G', 5.4, 42.6, .8); text('B', 5.4, 44.9, .8)
 text('XT60  3S ONLY', 21.3, 3.0, .9, pcbnew.B_SilkS)
-text('PATHFINDERS', 21, 48, 1.5, pcbnew.B_SilkS, th=.25); text('racebot carrier v4.3', 21, 51, 1.0, pcbnew.B_SilkS)
+text('PATHFINDERS', 21, 48, 1.5, pcbnew.B_SilkS, th=.25); text('racebot carrier v4.4', 21, 51, 1.0, pcbnew.B_SilkS)
 
 for f in b.GetFootprints():
     if f.GetReference() == 'J10':

@@ -16,7 +16,7 @@ The 2500 mAh 3C pack is rated 7.5 A continuous, 12.5 A peak. Four Johnson motors
 - Fuse goes in the battery + lead, close to the battery.
 - Unplug the battery whenever the bot is not in use. Do not use a swollen pack.
 
-## PCB order (v4.3)
+## PCB order (v4.4)
 Upload `pcb/racebot_carrier_gerbers.zip`. 2 layers, 1.6 mm, **2 oz copper**, 60 x 90 mm.
 
 - Battery, switch, BTS and motor copper is sized for 15 A continuous on 2 oz copper: the narrowest spot works like a 5.1 mm trace. On 1 oz it would run much hotter.
@@ -24,7 +24,7 @@ Upload `pcb/racebot_carrier_gerbers.zip`. 2 layers, 1.6 mm, **2 oz copper**, 60 
 - ESP32 footprint: SnapEDA ESP32-DEVKIT-V1, 30 pins, rows 25.4 mm (1.0 inch) apart. Measure yours before ordering: 22.86 mm boards do not fit.
 - Switch: at least 15 A **DC** at 12 V or more. An AC-only rating does not count.
 
-## Wiring (PCB v4.3)
+## Wiring (PCB v4.4)
 | Board | Goes to |
 |---|---|
 | XT60 | Battery, through the fuse |

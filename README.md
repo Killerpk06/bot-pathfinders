@@ -34,6 +34,8 @@ The 105 mm wheels stand taller than the body on both sides, so it is meant to ke
 ## Carrier PCB
 ![PCB, top and bottom copper](docs/images/pcb.png)
 
+<p align="center"><img src="docs/images/pcb_back.png" alt="Back of the board with the Pathfinders crest" width="380"></p>
+
 60 x 90 mm, two layers, 2 oz copper. Everything plugs in:
 
 | | |
