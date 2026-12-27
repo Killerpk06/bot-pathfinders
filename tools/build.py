@@ -72,17 +72,20 @@ for i, (x, y) in enumerate([(4,4),(56,4),(4,86),(56,86)], 1):
 right = ['+5V','GND','IO13','IO12','IO14','SERVO4','L_LPWM','L_RPWM','R_RPWM','R_LPWM','IO35','IO34','IO39','IO36','EN']
 left  = ['+3V3','GND','IO15','IO2','SERVO3','ELRS_TX','ELRS_RX','IO5','LED_R','LED_G','LED_B','RX0','TX0','SERVO2','SERVO1']
 used = {'+5V','GND','L_LPWM','L_RPWM','R_RPWM','R_LPWM','ELRS_TX','ELRS_RX','LED_R','LED_G','LED_B','SERVO1','SERVO2','SERVO3','SERVO4'}
-Y0 = 12.2; XR = 33.6; XL = XR - 25.4; XL2 = XR - 22.86
+# Footprint from SnapEDA ESP32-DEVKIT-V1 (MODULE_ESP32_DEVKIT_V1): rows 25.4 mm apart, 2.0 mm pads, 1.02 mm holes.
+# Pin 1 = 3V3 at the USB end on the left, down to 15 = D23; 16 = EN at the antenna end on the right, up to 30 = VIN.
+Y0 = 12.2; XR = 34.0; XL = XR - 25.4; CX = (XL + XR) / 2; CY = Y0 + 15.515
 pads = []
 for i in range(15):
-    y = Y0 + 2.54*i
-    pads.append((f'R{i+1}', XR, y, 1.7, 1.7, 1.0, right[i] if right[i] in used else None, 'r' if i == 0 else 'o'))
-for x, tag in [(XL, 'L'), (XL2, 'L')]:
-    for i in range(15):
-        y = Y0 + 2.54*i
-        n = left[i]
-        pads.append((f'{tag}{i+1}', x, y, 1.7, 1.7, 1.0, n if n in used else f'NC_{n}', 'o'))
-custom('U1', 'ESP32 DevKit V1 30pin', pads)
+    n = left[i]; pads.append((i+1, XL, Y0 + 2.54*i, 2.0, 2.0, 1.02, n if n in used else None, 'r' if i == 0 else 'o'))
+for i in range(15):
+    n = right[i]; pads.append((30-i, XR, Y0 + 2.54*i, 2.0, 2.0, 1.02, n if n in used else None, 'o'))
+U1 = custom('U1', 'ESP32-DEVKIT-V1', pads)
+U1.SetFPID(pcbnew.LIB_ID('racebot', 'MODULE_ESP32_DEVKIT_V1'))
+for hx, hy in [(-12.28,-23.475),(12.23,-23.475),(-12.28,23.475),(12.23,23.475)]:
+    p = pcbnew.PAD(U1); p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+    p.SetSize(VECTOR2I(FromMM(3), FromMM(3))); p.SetDrillSize(VECTOR2I(FromMM(3), FromMM(3))); p.SetLayerSet(p.UnplatedHoleMask())
+    p.SetPosition(P(CX+hx, CY+hy)); p.SetPos0(P(CX+hx, CY+hy) - U1.GetPosition()); U1.Add(p)
 
 # ---- power: XT60 + -> switch pads -> BTS modules and 5V regulator ----
 C1206 = ('Capacitor_SMD', 'C_1206_3216Metric_Pad1.33x1.80mm_HandSolder')
@@ -124,9 +127,9 @@ lib('Capacitor_SMD', 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder', 'C4', '100nF
 text('C4', 27.0, 9.3, .8); text('C3', 30.4, 10.1, .8)
 
 # ---- silkscreen ----
-box(XR-26.6, 5.3, XR+1.4, 56.4)
-text('ESP32 30-pin', 21, 22, 1.3); text('USB THIS END', 21, 7, 1.1); text('ANTENNA THIS END', 21, 54, 1.1)
-text('PATHFINDERS', 21, 15.5, 1.5, th=.25); text('racebot carrier v4.2', 21, 18.6, 1.0)
+line(CX-14.28,7.4,CX-14.28,CY+25.475); line(CX-14.28,CY+25.475,CX+14.23,CY+25.475); line(CX+14.23,CY+25.475,CX+14.23,CY-25.475); line(7.6,CY-25.475,CX+14.23,CY-25.475)
+text('ESP32 30-pin', 21, 22, 1.3); text('USB THIS END', 21, 7, 1.1); text('ANTENNA THIS END', 21, 51, 1.1)
+text('PATHFINDERS', 21, 15.5, 1.5, th=.25); text('racebot carrier v4.3', 21, 18.6, 1.0)
 for k, n in enumerate(['-','+','-','+']): text(n, 51.6, 19.4+7*k+(1.6 if k else 1.9), 1.5, th=.25)
 text('SWITCH', 48.9, 15.6, .9); text('SWITCH', 51.0, 13.6, .9, pcbnew.B_SilkS)
 text('RIGHT', 55.4, 46.6, .9); text('LEFT', 54.9, 50.6, .9)
@@ -145,8 +148,8 @@ for c in range(4): text(f'S{c+1}', 10.2+3.4*c, 80.0, .8)
 for w, t in enumerate(['SIG','V+','GND']): text(t, 7.2 if w < 1 else 8.0, 82.0+2.54*w, .8)
 text('SERVOS', 15.3, 78.4, 1.0)
 text('RGB', 3.4, 47.0, 1.0); text('5V G TX RX', 3.9, 33.6, .8); text('R', 5.4, 38.0, .8); text('-', 5.4, 40.3, .8); text('G', 5.4, 42.6, .8); text('B', 5.4, 44.9, .8)
-text('XT60  3S ONLY', 30, 3.0, .9, pcbnew.B_SilkS)
-text('PATHFINDERS', 21, 48, 1.5, pcbnew.B_SilkS, th=.25); text('racebot carrier v4.2', 21, 51, 1.0, pcbnew.B_SilkS)
+text('XT60  3S ONLY', 21.3, 3.0, .9, pcbnew.B_SilkS)
+text('PATHFINDERS', 21, 48, 1.5, pcbnew.B_SilkS, th=.25); text('racebot carrier v4.3', 21, 51, 1.0, pcbnew.B_SilkS)
 
 for f in b.GetFootprints():
     if f.GetReference() == 'J10':

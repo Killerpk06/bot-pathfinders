@@ -15,11 +15,11 @@ for f in b.GetFootprints():
     for p in f.Pads():
         n=p.GetNumber()
         if n and n not in seen: seen.add(n); pins.append((n,p.GetNetname()))
-    if r=='U1': L=[p for p in pins if p[0][0]=='L']; Rr=[p for p in pins if p[0][0]=='R']
+    if r=='U1': L=[p for p in pins if int(p[0])<16]; Rr=[p for p in pins if int(p[0])>15]
     elif len(pins)==2 and r!='J1': L=pins[:1]; Rr=pins[1:]
     else: L=[]; Rr=pins
     def nm(n):
-        if r=='U1': return (left if n[0]=='L' else right)[int(n[1:])-1]
+        if r=='U1': return left[int(n)-1] if int(n)<16 else right[30-int(n)]
         return names[r][int(n)-1] if r in names else '~'
     h=max(len(L),len(Rr)); w=12.7 if r=='U1' else (7.62 if r in names else 2.54); top=(h-1)*2.54/2
     top=g(top); s=f'racebot:{r}'
@@ -37,6 +37,6 @@ for f in b.GetFootprints():
     u=U(); fid=f.GetFPIDAsString()
     P=lambda k,v,x,y,hide='':f'(property "{k}" "{v}" (at {q(x,y)} 0) (effects (font (size 1.27 1.27)){hide}))'
     inst.append(f'(symbol (lib_id "{s}") (at {q(X,Y)} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {u}) {P("Reference",r,X,Y-top-6.35)} {P("Value",f.GetValue(),X,Y-top-4)} {P("Footprint",fid,X,Y," hide")} {P("Datasheet","",X,Y," hide")} (instances (project "racebot_carrier" (path "/{root}" (reference "{r}") (unit 1)))))')
-notes=[(20,22,'PATHFINDERS racebot carrier v4.2: 2x BTS7960 modules, ESP32, ELRS, 4 arm servos',2.0),(20,186,'BTS: tie R_EN and L_EN to EN. Leave R_IS and L_IS open. Set MP1584 to 5V before fitting.',1.4),(20,191,'Fuse goes in the battery + lead, not on this board.',1.5)]
+notes=[(20,22,'PATHFINDERS racebot carrier v4.3: 2x BTS7960 modules, ESP32, ELRS, 4 arm servos',2.0),(20,186,'BTS: tie R_EN and L_EN to EN. Leave R_IS and L_IS open. Set MP1584 to 5V before fitting.',1.4),(20,191,'Fuse goes in the battery + lead, not on this board.',1.5)]
 for x,y,t,z in notes: inst.append(f'(text "{t}" (at {q(x,y)} 0) (effects (font (size {z} {z})) (justify left bottom)) (uuid {U()}))')
 open('racebot_carrier.kicad_sch','w').write(f'(kicad_sch (version 20230121) (generator eeschema) (uuid {root}) (paper "A4") (lib_symbols {" ".join(lib)}) {" ".join(inst)} (sheet_instances (path "/" (page "1"))))')
