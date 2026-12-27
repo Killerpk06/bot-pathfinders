@@ -4,13 +4,16 @@ part "BTS rear stop" {
   material "TPU"
   or made by print(process: "SLS"), material "TPU"
   color "#ff6b4a"
-  // Turning the block end for end moves its face by 3 mm.
-  sketch plan on xy(4.4 mm) { outline = rect(12 mm, 8 mm, center: [-54 mm, 36 mm], corner: 1 mm) + rect(12 mm, 8 mm, center: [-17 mm, 36 mm], corner: 1 mm) }
-  posts = extrude(plan, 12 mm)
-  sketch bar_plan on xy(4.4 mm) { outline = rect(38 mm, 3 mm, center: [-35.5 mm, 36 mm]) }
-  bar = extrude(bar_plan, 4 mm)
-  sketch peg_plan on xy(4.4 mm) { outline = circle(d: 3.9 mm, center: [-54 mm, 37.5 mm]) + circle(d: 3.9 mm, center: [-17 mm, 37.5 mm]) }
+  // Two pads press on the bare board corners, just above the corner screws.
+  // The pegs sit off centre, so turning the stop end for end moves its face by 3 mm.
+  sketch pad_plan on yz(-55.5 mm) { outline = polygon([[25.85 mm, 4.4 mm], [34.15 mm, 4.4 mm], [34.15 mm, 10 mm], [38.15 mm, 14 mm], [38.15 mm, 20 mm], [21.85 mm, 20 mm], [21.85 mm, 14 mm], [25.85 mm, 10 mm]]) }
+  posts = extrude(pad_plan, 7 mm, both: true)
+  sketch pad_plan_in on yz(-15.5 mm) { outline = polygon([[25.85 mm, 4.4 mm], [34.15 mm, 4.4 mm], [34.15 mm, 10 mm], [38.15 mm, 14 mm], [38.15 mm, 20 mm], [21.85 mm, 20 mm], [21.85 mm, 14 mm], [25.85 mm, 10 mm]]) }
+  posts_in = extrude(pad_plan_in, 7 mm, both: true)
+  sketch bar_plan on xy(4.4 mm) { outline = rect(38 mm, 4 mm, center: [-35.5 mm, 30 mm]) }
+  bar = extrude(bar_plan, 2 mm)
+  sketch peg_plan on xy(4.4 mm) { outline = circle(d: 3.9 mm, center: [-54 mm, 28.5 mm]) + circle(d: 3.9 mm, center: [-17 mm, 28.5 mm]) }
   pegs = extrude(peg_plan, 2.3 mm, down: true)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(posts.top, at: [-35 mm, 36 mm])
+  frame print_bed = place(origin: [-35.5 mm, 30 mm, 20 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

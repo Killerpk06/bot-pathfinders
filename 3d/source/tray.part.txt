@@ -22,7 +22,7 @@ part "TPU tray" {
     pads = repeat(rect(16 mm, 13 mm, corner: 3 mm), at: [[46 mm, 41 mm], [46 mm, -41 mm], [-4.5 mm, -41 mm], [-4.5 mm, 41 mm]])
     tongue = rect(14 mm, 60 mm, center: [0, mast_y - 27 mm])
     w_batt = repeat(rect(26 mm, 16 mm, corner: 3 mm), at: [[18.9 mm, 21 mm], [18.9 mm, -21 mm], [18.9 mm, 42 mm], [18.9 mm, -42 mm]])
-    w_bts = repeat(rect(38 mm, 13 mm, corner: 3 mm), at: [[-35.7 mm, 19.5 mm], [-35.7 mm, -19.5 mm]])
+    w_bts = rect(38 mm, 11.5 mm, center: [-35.7 mm, 18.75 mm], corner: 3 mm) + rect(38 mm, 13 mm, center: [-35.7 mm, -19.5 mm], corner: 3 mm)
     outline = main + bay + arms + rx + pads + tongue - w_batt - w_bts
   }
   floor = extrude(floor_plan, floor_t)
@@ -40,15 +40,24 @@ part "TPU tray" {
   }
   bay_walls = extrude(bay_plan, 11 mm)
 
-  // BTS cradle: inner rail, outer wall and the fixed front stop
+  // BTS cradle: inner rail and outer wall
   sketch cradle_plan on xy(zf) {
     rail = rect(1.8 mm, 8 mm, center: [-9.1 mm, 15.5 mm])
     wall = rect(1.2 mm, 21 mm, center: [cx - 0.6 mm, 22 mm])
     half = rail + wall
-    stop = rect(12 mm, 2.4 mm, center: [cx + 7 mm, -33.2 mm]) + rect(12 mm, 2.4 mm, center: [-17 mm, -33.2 mm])
-    outline = half + mirror(half, across: x) + stop
+    outline = half + mirror(half, across: x)
   }
   cradle = extrude(cradle_plan, 12 mm)
+
+  // Front stop: two pads press on the bare board corners, just above the corner screws
+  sketch stop_plan on yz(-18 mm) {
+    outline = polygon([[-34.4 mm, zf], [-25.85 mm, zf], [-25.85 mm, 10 mm], [-21.85 mm, 14 mm], [-21.85 mm, 20 mm], [-34.4 mm, 20 mm]])
+  }
+  stop_in = extrude(stop_plan, 8 mm, both: true)
+  sketch stop_plan_out on yz(-58 mm) {
+    outline = polygon([[-34.4 mm, zf], [-25.85 mm, zf], [-25.85 mm, 10 mm], [-21.85 mm, 14 mm], [-21.85 mm, 20 mm], [-34.4 mm, 20 mm]])
+  }
+  stop_out = extrude(stop_plan_out, 8 mm, both: true)
 
   // Thin wall between the metal fins and the edge of the PCB
   sketch guard_plan on xy(zf) {
@@ -57,8 +66,8 @@ part "TPU tray" {
   }
   fin_guard = extrude(guard_plan, 36 mm)
 
-  // Two peg rows let the rear stop move in 3 mm steps
-  peg_holes = hole(floor.top, at: [[cx + 9 mm, 31.5 mm], [cx + 9 mm, 37.5 mm], [cx + 9 mm, 43.5 mm], [-17 mm, 31.5 mm], [-17 mm, 37.5 mm], [-17 mm, 43.5 mm]], d: 3.9 mm)
+  // Three peg rows, and turning the stop end for end, move its face in 3 mm steps
+  peg_holes = hole(floor.top, at: [[cx + 9 mm, 28.5 mm], [cx + 9 mm, 34.5 mm], [cx + 9 mm, 40.5 mm], [-17 mm, 28.5 mm], [-17 mm, 34.5 mm], [-17 mm, 40.5 mm]], d: 3.9 mm)
 
   // Strap slots beside both loads, and a groove so straps lie flush under the floor
   sketch slot_plan on xy(zf) {

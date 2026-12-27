@@ -1,0 +1,11 @@
+partdown 3
+part "ELRS receiver" {
+  bought
+  designation "2.4 GHz ELRS receiver"
+  mass 2 g
+  color "#2f3a4a"
+  // rough: size of a common small receiver, in the tray's pocket
+  sketch plan on xy(4.6 mm) { outline = rect(11.5 mm, 17 mm, center: [48.5 mm, 13.5 mm], corner: 1 mm) }
+  body = extrude(plan, 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

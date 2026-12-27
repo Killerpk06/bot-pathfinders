@@ -63,7 +63,36 @@ Four M3 holes for the 60 x 90 mm PCB, 52 x 82 mm apart. Measured from the plate 
 - PCB side: four servo headers, plus the ARM BUCK pads for the servo supply.
 - Put the new arm's joint limits into `racebot_v3.ino` before powering the servos.
 
+## Wiring inside
+Pictures: [cover off](images/open.jpg), [top](images/wiring.jpg), [rear](images/wiring_rear.jpg). Go by the labels on your real BTS modules; their terminal order in the model is a guess.
+
+| Use | Wire | Total with spare |
+|---|---|---|
+| Battery, switch, BTS power and output | 14 AWG silicone | about 1.5 m |
+| Motors | 18 AWG silicone | about 1.2 m |
+| BTS signals | 24 AWG | about 1.3 m |
+| ELRS | 26 AWG | about 0.5 m |
+
+- Solder the BTS signal wires and front motor wires from under the PCB, before screwing it down.
+- Mount the left (rear) BTS module upside down, so its power terminals are at the top.
+- There is only about 5.5 mm between the BTS terminals and the roof: use very flexible silicone wire.
+- The BTS block sits between the tray's front pads and the rear stop. Measure your block first; the stop moves in 3 mm steps. A dab of glue on the stop's pegs keeps it down.
+- Tie the two BTS modules together so the heatsinks cannot slide into each other, and check with a multimeter that the heatsinks are not connected to any terminal.
+
 ## Balance
+Calculated from the 3D model with a 2 mm steel plate. Weigh the real bot to confirm: put the front and rear wheels on two scales.
+
+| Setup | Weight | On the rear wheels | Could tip forward when braking above |
+|---|---|---|---|
+| Race, no arm | about 2.4 kg | 50% | 1.45 g |
+| Sample arm, no cube | about 3.0 kg | 28% | 0.72 g |
+| Sample arm, 150 g cube, worst pose | about 3.1 kg | 17% | 0.44 g |
+
+- Nothing needs to move for races.
+- Moving the battery does not help with the arm: 5 mm shifts the balance by only 0.3 mm, and there is no room behind it.
+- With `ARM_FITTED` set to `true` the code caps wheel power at 40% and takes 0.5 s to stop, about 0.27 g.
+- On a new arm, keep the motors and the servo buck as far back as possible. Moving the 51 g buck from the arm to the rear of the plate would shift the balance back about 4 mm.
+
 - 2200 mAh pack: centred in its bay.
 - 2500 mAh pack: against the outer (left) wall, with a filler on the inner side.
 - Put tape on the bare heatsink fins next to the PCB where the strap passes.

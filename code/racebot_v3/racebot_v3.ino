@@ -1,7 +1,7 @@
 // ===== Pathfinders race bot + gripper arm: ELRS (CRSF), 2x BTS7960, 4x MG995, carrier PCB v4.1 =====
 // Libraries: AlfredoCRSF, ESP32Servo
 //
-// CH4 arm switch   : off = everything stopped
+// CH4 arm switch   : off = everything stopped (within 0.5 s when the arm is fitted)
 // CH5 mode switch  : low = DRIVE, high = ARM (wheels stop, sticks move the arm)
 // CH6 invert switch: high when the bot is upside down (race setup, no arm)
 // CH7 gripper      : low = open, high = closed (ARM mode only)
@@ -44,6 +44,7 @@ Joint grip     = {27, -15,  15,   0,   60, 1, -15};   // jaws only have 30 degre
 const float GRIP_OPEN = -15, GRIP_CLOSED = 10;        // stop just as the cube is held, do not stall the servo
 const float ELBOW_GAP_MIN = 30, ELBOW_GAP_MAX = 150;  // shoulder minus elbow, keeps the links from folding flat
 const float ARM_SPEED = 0.40;                         // wheel power cap while the arm is fitted, so it does not tip
+const float ARM_RAMP = 0.80;                          // wheel power change per second with the arm fitted: full to stop in 0.5 s
 
 AlfredoCRSF crsf;
 Servo sBase, sShoulder, sElbow, sGrip;
@@ -58,6 +59,20 @@ void drivePins(int fwd, int rev, float v) {
 void setLeft(float v)  { drivePins(L_RPWM, L_LPWM, v * LEFT_TRIM); }
 void setRight(float v) { drivePins(R_RPWM, R_LPWM, v * RIGHT_TRIM); }
 void allOff()          { setLeft(0); setRight(0); }
+
+// With the arm fitted the bot is front heavy, and a sudden stop could lift the back wheels.
+// So power changes gradually, also when disarming or losing the radio. Races are not affected.
+float nowLeft = 0, nowRight = 0;
+void driveTo(float left, float right, float dt) {
+  if (ARM_FITTED) {
+    float step = ARM_RAMP * dt;
+    nowLeft  += constrain(left  - nowLeft,  -step, step);
+    nowRight += constrain(right - nowRight, -step, step);
+  } else {
+    nowLeft = left; nowRight = right;
+  }
+  setLeft(nowLeft); setRight(nowRight);
+}
 void led(bool r, bool g, bool b) { digitalWrite(LED_R, r); digitalWrite(LED_G, g); digitalWrite(LED_B, b); }
 
 float stick(int ch) {                      // -1..1 with a small dead zone
@@ -98,7 +113,7 @@ void runArm(float dt) {
   writeServos();
 }
 
-void runDrive(bool inverted) {
+void runDrive(bool inverted, float dt) {
   float throttle = constrain((crsf.getChannel(CH_THROTTLE) - 1500) / 500.0f, -1.0f, 1.0f);
   float steering = constrain((crsf.getChannel(CH_STEER)    - 1500) / 500.0f, -1.0f, 1.0f);
   steering *= constrain(map(crsf.getChannel(CH_SENS), 1000, 2000, 60, 100) / 100.0f, 0.6f, 1.0f);
@@ -108,8 +123,7 @@ void runDrive(bool inverted) {
   if (inverted) throttle = -throttle;      // on its back, only forward/reverse swap
   float turn = steering * currentSteeringWeight;
   float cap = ARM_FITTED ? ARM_SPEED : 1.0f;
-  setLeft(constrain(throttle + turn, -1.0f, 1.0f) * cap);
-  setRight(constrain(throttle - turn, -1.0f, 1.0f) * cap);
+  driveTo(constrain(throttle + turn, -1.0f, 1.0f) * cap, constrain(throttle - turn, -1.0f, 1.0f) * cap, dt);
 }
 
 void setup() {
@@ -139,7 +153,7 @@ void loop() {
   else if (inverted) led(1, 0, 1);
   else               led(0, 1, 0);
 
-  if (!armed)  { allOff(); return; }       // wheels stop; the arm holds its last position
-  if (armMode) { allOff(); runArm(dt); return; }
-  runDrive(inverted);
+  if (!armed)  { driveTo(0, 0, dt); return; }       // wheels stop; the arm holds its last position
+  if (armMode) { driveTo(0, 0, dt); runArm(dt); return; }
+  runDrive(inverted, dt);
 }

@@ -1,13 +1,29 @@
 partdown 3
-part "Capacitor and regulator" {
+part "Board connectors and capacitors" {
   bought
-  designation "470 uF 25 V capacitor and R-78E5.0-1.0"
-  mass 6 g
+  designation "470 uF 25 V, 1000 uF 10 V, MP1584 module, RGB LED, 4 x 3-pin header, JST-XH 4-pin"
+  mass 11 g
   color "#30343a"
-  sketch cap_plan on xy(36.6 mm) { outline = circle(d: 10 mm, center: [6.4 mm, -11 mm]) }
-  cap = extrude(cap_plan, 12.5 mm)
-  sketch reg_plan on xy(36.6 mm) { outline = rect(11.6 mm, 8.5 mm, center: [6.8 mm, 0.5 mm]) }
-  regulator = extrude(reg_plan, 10.4 mm)
-  color cap.top "#c4c8cc"
+  // Places come from the real board file, so each wire ends on its own pad
+  sketch cap_plan on xy(36.6 mm) { outline = circle(d: 10 mm, center: [7.6 mm, -13.5 mm]) + circle(d: 8 mm, center: [23.1 mm, 25.35 mm]) }
+  caps = extrude(cap_plan, 12.5 mm)
+  color caps.top "#c4c8cc"
+  sketch reg_plan on xy(36.6 mm) { outline = rect(22 mm, 17 mm, center: [39.2 mm, 22.9 mm]) }
+  regulator = extrude(reg_plan, 1.6 mm)
+  color regulator "#2358a6"
+  sketch coil_plan on regulator.top { outline = rect(6.6 mm, 6.6 mm, center: [36 mm, 23 mm], corner: 1 mm) + rect(4 mm, 5 mm, center: [43.5 mm, 24 mm]) }
+  coil = extrude(coil_plan, 2.6 mm)
+  sketch led_plan on xy(36.6 mm) { outline = circle(d: 5 mm, center: [48.1 mm, -3.6 mm]) }
+  led = extrude(led_plan, 7 mm)
+  led_dome = fillet(edges(led.top), 2.4 mm)
+  color led "#f4f6f8"
+  sketch head_plan on xy(36.6 mm) { outline = repeat(rect(2.5 mm, 7.6 mm, center: [0, 39.54 mm]), at: row(from: [31.1 mm, 0], to: [41.3 mm, 0], count: 4)) }
+  servo_headers = extrude(head_plan, 2.5 mm)
+  sketch pin_plan on xy(39.1 mm) { outline = repeat(rect(0.6 mm, 0.6 mm), at: grid(center: [36.2 mm, 39.54 mm], count: [4, 3], step: [3.4 mm, 2.54 mm])) }
+  servo_pins = extrude(pin_plan, 6 mm)
+  color servo_pins "#e0b84a"
+  sketch jst_plan on xy(36.6 mm) { outline = rect(5.8 mm, 12.4 mm, center: [47.7 mm, -19.85 mm]) }
+  radio_plug = extrude(jst_plan, 9.8 mm)
+  color radio_plug "#f1efe6"
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

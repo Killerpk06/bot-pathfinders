@@ -4,13 +4,13 @@ part "ESP32 30-pin board" {
   designation "ESP32 DevKit V1, 30 pin"
   mass 10 g
   color "#23272e"
-  sketch pin_plan on xy(36.6 mm) { outline = rect(2.5 mm, 38 mm, center: [17.9 mm, 0]) + rect(2.5 mm, 38 mm, center: [43.3 mm, 0]) }
+  sketch pin_plan on xy(36.6 mm) { outline = rect(2.5 mm, 38 mm, center: [17.9 mm, -15 mm]) + rect(2.5 mm, 38 mm, center: [43.3 mm, -15 mm]) }
   pins = extrude(pin_plan, 2.6 mm)
-  sketch plan on xy(39.1 mm) { outline = rect(28.2 mm, 51.8 mm, center: [30.6 mm, 0.5 mm], corner: 1.5 mm) }
+  sketch plan on xy(39.1 mm) { outline = rect(28.2 mm, 51.8 mm, center: [30.6 mm, -14.5 mm], corner: 1.5 mm) }
   board = extrude(plan, 1.6 mm)
-  sketch can_plan on board.top { outline = rect(16 mm, 18 mm, center: [30.6 mm, 10 mm]) }
+  sketch can_plan on board.top { outline = rect(16 mm, 18 mm, center: [30.6 mm, -5 mm]) }
   shield = extrude(can_plan, 3.2 mm)
-  sketch usb_plan on board.top { outline = rect(8 mm, 6 mm, center: [30.6 mm, -21.5 mm]) + rect(4 mm, 4 mm, center: [22 mm, -21 mm]) + rect(4 mm, 4 mm, center: [39 mm, -21 mm]) }
+  sketch usb_plan on board.top { outline = rect(8 mm, 6 mm, center: [30.6 mm, -36.5 mm]) + rect(4 mm, 4 mm, center: [22 mm, -36 mm]) + rect(4 mm, 4 mm, center: [39 mm, -36 mm]) }
   usb = extrude(usb_plan, 2.8 mm)
   color shield "#c4c8cc"
   color usb "#c4c8cc"

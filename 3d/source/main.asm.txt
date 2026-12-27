@@ -65,11 +65,15 @@ assembly "Pathfinders race bot" {
   use sink_right = part("bts_sink.part")
   use sink_left = part("bts_sink.part")
   frame bts_front = place(origin: [-38 mm, -32 mm, 29.4 mm], z: [0, 1, 0], x: [1, 0, 0])
-  frame bts_rear = place(origin: [-35 mm, 32 mm, 29.4 mm], z: [0, -1, 0], x: [1, 0, 0])
+  // why: both modules have their screw terminals at the top, where the power wires can reach them
+  frame bts_rear = place(origin: [-35 mm, 32 mm, 29.4 mm], z: [0, -1, 0], x: [-1, 0, 0])
   joint b1 = fixed(bts_front, bts_right.seat, same_way: true)
   joint b2 = fixed(bts_rear, bts_left.seat, same_way: true)
   joint b3 = fixed(bts_front, sink_right.seat, same_way: true)
   joint b4 = fixed(bts_rear, sink_left.seat, same_way: true)
+  // Both end stops press lightly on the bare board corners
+  fit front_snug = pinched(tray, bts_right, by: 0.2 mm)
+  fit rear_snug = pinched(stop, bts_left, by: 0.2 mm)
 
   // Sample wheels, separate so they can be hidden
   use rim_fl = part("rim.part")
@@ -103,6 +107,12 @@ assembly "Pathfinders race bot" {
   joint hold_lead = fixed(plate.base, lead_plug.base, same_way: true)
   frame switch_at = place(origin: [0, switch.at_y, cover.top_z - switch.sink], z: [0, 0, 1], x: [1, 0, 0])
   joint hold_switch = fixed(switch_at, switch.seat, same_way: true)
+
+  // Receiver in its pocket, and all the wiring as one group that can be hidden
+  use receiver = part("receiver.part")
+  joint hold_receiver = fixed(plate.base, receiver.base, same_way: true)
+  use wiring = assembly("wiring.asm")
+  joint hold_wiring = fixed(plate.base, wiring.battery.base, same_way: true)
 
   // Two small mounts stay on the car. The whole arm comes off with four thumb screws.
   use lug_l = part("lug_l.part")

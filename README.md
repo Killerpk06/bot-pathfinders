@@ -22,7 +22,9 @@ The second build of Team Pathfinders' race bot. The H-plate, motors and wheels s
 The 105 mm wheels stand taller than the body on both sides, so it is meant to keep driving after it topples. One switch on the radio swaps forward and reverse.
 
 ## Inside
-![Bot with the cover removed](docs/images/open.jpg)
+![Bot with the cover removed and all wiring in place](docs/images/open.jpg)
+
+![Wiring from above, front at the bottom](docs/images/wiring.jpg)
 
 - Battery low in the middle, with the PCB above it
 - The two BTS7960 modules face each other as one block in a printed cradle
