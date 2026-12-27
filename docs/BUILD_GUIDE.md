@@ -12,7 +12,7 @@ Nothing here has been built or driven yet. Print, fit and bench-test before raci
 ## Battery
 The 2500 mAh 3C pack is rated 7.5 A continuous, 12.5 A peak. Four Johnson motors can want far more on a ramp.
 - With the 3C pack: 10 A fuse, bench tests and gentle driving only.
-- For racing: 3S 2200 mAh 35C or higher with XT60, then a 30 A fuse.
+- For racing: 3S 2200 mAh 35C or higher with XT60, then a 15 A fuse, to protect the 15 A switch and the PCB.
 - Fuse goes in the battery + lead, close to the battery.
 - Unplug the battery whenever the bot is not in use. Do not use a swollen pack.
 

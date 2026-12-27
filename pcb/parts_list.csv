@@ -1,7 +1,7 @@
 Ref,Qty,Part,Notes
 U1,1,ESP32 DevKit V1 30-pin (yours),Solder its pins straight to the board
 J1,1,XT60PW-M right-angle male,Battery plugs in here
-SW1,1,2-pin ON-OFF switch (15A or more),Mounted on the cover; two 14AWG wires to the SWITCH holes
+SW1,1,ON-OFF rocker FL3-KCD4-201N-5K (12V 15A) or higher,Mounted on the cover; two 14AWG wires to the SWITCH holes
 U2,1,MP1584EN buck module 22x17mm,SET TO 5.0V BEFORE FITTING. Powers ESP32 / ELRS / BTS logic
 C1,1,470uF 25V electrolytic 10mm dia,Battery bulk. 12.5 mm tall or less
 C2,1,1000uF 10V electrolytic 8mm dia,Servo rail. 13 mm tall or less
@@ -17,4 +17,4 @@ J7-J8,-,Bare 16-18AWG wire or 5.08mm 2-pin screw terminals,BTS outputs in and fo
 (arm),2,XT30 pair or similar plug,Between ARM BUCK pads and the buck so the arm unplugs
 (arm),4,MG995 servo,
 Wire,-,14AWG silicone,Battery side: switch and BTS B+/B-
-Fuse,1,Inline ATO blade holder,10A with the 3C pack
+Fuse,1,Inline ATO blade holder,10A with the 3C pack; 15A with the 35C pack
