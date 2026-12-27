@@ -1,0 +1,15 @@
+partdown 3
+part "Buck converter" {
+  bought
+  designation "High-current buck module, 61 x 41 x 27 mm"
+  mass 51 g
+  color "#2b6cb8"
+  sketch board_plan on xy { outline = rect(61 mm, 41 mm, corner: 1.5 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  // rough: only the outside size is known
+  sketch part_plan on board.top { outline = rect(30 mm, 36 mm, center: [-8 mm, 0]) }
+  sinks = extrude(part_plan, 25.4 mm)
+  sketch coil_plan on board.top { outline = circle(d: 20 mm, center: [18 mm, 5 mm]) }
+  coil = extrude(coil_plan, 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

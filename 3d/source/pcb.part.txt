@@ -1,0 +1,12 @@
+partdown 3
+part "Carrier PCB" {
+  bought
+  designation "Race bot carrier PCB 60 x 90 mm"
+  mass 21 g
+  color "#1f7a4d"
+  sketch plan on xy(35 mm) { outline = rect(60 mm, 90 mm, center: [21.5 mm, 0], corner: 2 mm) }
+  board = extrude(plan, 1.6 mm)
+  screws = hole(board.top, at: [[-4.5 mm, -41 mm], [47.5 mm, -41 mm], [-4.5 mm, 41 mm], [47.5 mm, 41 mm]], d: 3.2 mm)
+  pads = hole(board.top, at: row(from: [-4.1 mm, -11.8 mm], to: [-4.1 mm, 9.2 mm], count: 4), d: 2.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

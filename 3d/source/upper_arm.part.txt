@@ -1,0 +1,18 @@
+partdown 3
+part "Upper arm" {
+  made by print(walls: 5, infill: 60)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // Drawn in the arm's own plane: x forward, y up, z across the car
+  sketch plan on xy(3 mm) {
+    beam = polygon([[0, -13 mm], [30 mm, -6.5 mm], [82 mm, -6 mm], [82 mm, 6 mm], [30 mm, 6.5 mm], [0, 13 mm]])
+    outline = beam + circle(r: 13 mm) + circle(r: 7.5 mm, center: [82 mm, 0]) - circle(d: 6 mm) - spin(circle(d: 2.9 mm, center: [7 mm, 0]), count: 4) - circle(d: 3.2 mm, center: [82 mm, 0])
+  }
+  beam = extrude(plan, 6 mm)
+  frame hub = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame elbow = place(origin: [82.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn = place(origin: [0.000 mm, 0.000 mm, 15.500 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame pin = place(origin: [82.000 mm, 0.000 mm, -3.400 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(beam.bottom, at: [0, 0])
+}

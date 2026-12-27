@@ -1,0 +1,13 @@
+partdown 3
+part "Capacitor and regulator" {
+  bought
+  designation "470 uF 25 V capacitor and R-78E5.0-1.0"
+  mass 6 g
+  color "#30343a"
+  sketch cap_plan on xy(36.6 mm) { outline = circle(d: 10 mm, center: [6.4 mm, -11 mm]) }
+  cap = extrude(cap_plan, 12.5 mm)
+  sketch reg_plan on xy(36.6 mm) { outline = rect(11.6 mm, 8.5 mm, center: [6.8 mm, 0.5 mm]) }
+  regulator = extrude(reg_plan, 10.4 mm)
+  color cap.top "#c4c8cc"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "BTS rear stop" {
+  made by print(walls: 3, infill: 30)
+  material "TPU"
+  or made by print(process: "SLS"), material "TPU"
+  color "#ff6b4a"
+  // Turning the block end for end moves its face by 3 mm.
+  sketch plan on xy(4.4 mm) { outline = rect(12 mm, 8 mm, center: [-54 mm, 36 mm], corner: 1 mm) + rect(12 mm, 8 mm, center: [-17 mm, 36 mm], corner: 1 mm) }
+  posts = extrude(plan, 12 mm)
+  sketch bar_plan on xy(4.4 mm) { outline = rect(38 mm, 3 mm, center: [-35.5 mm, 36 mm]) }
+  bar = extrude(bar_plan, 4 mm)
+  sketch peg_plan on xy(4.4 mm) { outline = circle(d: 3.9 mm, center: [-54 mm, 37.5 mm]) + circle(d: 3.9 mm, center: [-17 mm, 37.5 mm]) }
+  pegs = extrude(peg_plan, 2.3 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(posts.top, at: [-35 mm, 36 mm])
+}

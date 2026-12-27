@@ -1,0 +1,37 @@
+partdown 3
+part "Turret" {
+  made by print(walls: 4, infill: 30)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#3b434d"
+  // Turning disc with a wall for each of the two lifting servos. Forward is -Y.
+  sketch disc_plan on xy { outline = circle(r: 31 mm) + rect(50.3 mm, 70 mm, center: [2.45 mm, -3 mm], corner: 4 mm) - circle(d: 6 mm) }
+  disc = extrude(disc_plan, 5 mm)
+  horn_screws = hole(disc.top, at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg), d: 2.9 mm, countersink_d: 5.6 mm)
+  sketch wall_a_plan on yz(-22.7 mm) {
+    outline = polygon([[-38 mm, 1 mm], [32 mm, 1 mm], [32 mm, 31 mm], [28 mm, 35 mm], [-26 mm, 35 mm], [-40 mm, 21 mm], [-40 mm, 11 mm]]) - rect(41.3 mm, 20.3 mm, center: [2.05 mm, 21 mm])
+  }
+  wall_a = extrude(wall_a_plan, 4.2 mm)
+  sketch wall_b_plan on yz(23.4 mm) {
+    outline = polygon([[-28 mm, 1 mm], [32 mm, 1 mm], [32 mm, 31 mm], [28 mm, 35 mm], [-24 mm, 35 mm], [-28 mm, 31 mm]]) - rect(41.3 mm, 20.3 mm, center: [2.05 mm, 21 mm])
+  }
+  wall_b = extrude(wall_b_plan, 4.2 mm)
+  // Cross rib ties the walls together behind the linkage
+  sketch tie_plan on xy(4 mm) { outline = rect(44 mm, 5 mm, center: [2.4 mm, 29 mm]) }
+  tie = extrude(tie_plan, 12 mm)
+  // Room for the crank at its lowest
+  sketch crank_room on disc.top { outline = rect(13.5 mm, 16 mm, center: [9 mm, 17.4 mm], corner: 2 mm) }
+  crank_dip = cut(crank_room, depth: 2.4 mm)
+  ears_a = hole(wall_a.start, at: [[-22.7 mm, 16 mm], [-22.7 mm, 26 mm], [26.8 mm, 16 mm], [26.8 mm, 26 mm]], d: 3.4 mm)
+  ears_b = hole(wall_b.end, at: [[-22.7 mm, 16 mm], [-22.7 mm, 26 mm], [26.8 mm, 16 mm], [26.8 mm, 26 mm]], d: 3.4 mm)
+  sketch level_plan on yz(-22.7 mm) { outline = circle(d: 3.2 mm, center: [-33.605 mm, 16.485 mm]) }
+  level_hole = cut(level_plan)
+  frame turn_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn = place(origin: [0, 0, -6.5 mm], z: [0, 0, 1], x: [1, 1, 0])
+  frame servo_a = place(origin: [-15.5 mm, -8 mm, 21 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame servo_b = place(origin: [20.4 mm, -8 mm, 21 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame shoulder = place(origin: [0, -8 mm, 21 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame level = place(origin: [0, -33.605 mm, 16.485 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame anchor_pin = place(origin: [-14.6 mm, -33.605 mm, 16.485 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

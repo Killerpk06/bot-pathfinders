@@ -1,0 +1,13 @@
+partdown 3
+part "BTS7960 heatsink" {
+  bought
+  designation ""
+  mass 40 g
+  color "#9aa0a6"
+  // rough: fin pitch and depth are guesses, chosen so two sinks mesh by 22 mm
+  sketch base_plan on xy(11.6 mm) { outline = rect(50 mm, 50 mm) }
+  base_slab = extrude(base_plan, 4 mm)
+  sketch fin_plan on base_slab.top { outline = repeat(rect(1.6 mm, 50 mm), at: row(from: [-24 mm, 0], to: [24 mm, 0], count: 9)) }
+  fins = extrude(fin_plan, 27.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

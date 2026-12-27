@@ -1,0 +1,111 @@
+partdown 3
+part "Body cover" {
+  // why: only about 0.5 cm2 at the flap hangs over, and supports there would be hard to pull out of TPU
+  made by print(walls: 4, infill: 15, supports: false)
+  material "TPU"
+  or made by print(process: "SLS"), material "TPU"
+  color "#c5ec3f"
+  param top_z = 58 mm in 57..60 mm "Roof height"
+  param wall = 1.6 mm in 1.2..3 mm "Wall"
+  let nose = 95 mm
+  let slope = 125.4 mm
+  // why: every switch size comes from the switch's own file, so change them there and this recess follows
+  use sw = part("switch.part")
+
+  // Wedge body: 45 degree ends print upside down with no supports
+  sketch side_view on yz {
+    outline = polygon([[-nose, 4.5 mm], [nose, 4.5 mm], [nose, slope - nose], [slope - top_z, top_z], [top_z - slope, top_z], [-nose, slope - nose]])
+  }
+  body = extrude(side_view, 132.8 mm, both: true)
+  bevel = chamfer(edges(body.start + body.end, body.side(edge[2]) + body.side(edge[3]) + body.side(edge[4])), 2 mm)
+  hollow = shell(open: body.bottom, wall: wall)
+
+  // Thin roof ribs on both sides of the electronics keep the light shell stiff
+  sketch rib_plan on xz(46 mm) { outline = rect(128 mm, 7 mm, center: [0, top_z - 4.3 mm]) - rect(118 mm, 7 mm, center: [0, top_z - 8.3 mm], corner: 2 mm) }
+  rib_front = extrude(rib_plan, 1.6 mm)
+  rib_rear = mirror(rib_front, across: xz)
+
+  // Arches that drop over the gearboxes and motor clamps
+  sketch arch_plan on yz {
+    arch = circle(r: 20.2 mm, center: [72.6 mm, 22.2 mm]) + rect(40.4 mm, 30 mm, center: [72.6 mm, 7.2 mm])
+    outline = arch + mirror(arch, across: y)
+  }
+  arches = cut(arch_plan)
+
+  // Slots that the four outside clamps hook into
+  sketch window_plan on yz {
+    w1 = rect(15 mm, 5 mm, center: [24 mm, 20.7 mm], corner: 1 mm)
+    outline = w1 + mirror(w1, across: y)
+  }
+  clamp_slots = cut(window_plan)
+
+  // Side louvres beside the BTS fins, and matching ones on the left
+  sketch louvre_plan on yz {
+    one = slot(from: [-32 mm, 31 mm], to: [-23 mm, 47 mm], width: 5 mm)
+    outline = repeat(one, at: row(from: [0, 0], to: [55 mm, 0], count: 6))
+  }
+  louvres = cut(louvre_plan)
+
+  // Roof louvres over the BTS fins
+  sketch roof_plan on xy(top_z) {
+    one = slot(from: [-55 mm, 0], to: [-18 mm, 0], width: 4 mm)
+    outline = repeat(one, at: row(from: [0, -20 mm], to: [0, 20 mm], count: 6))
+  }
+  roof_louvres = cut(roof_plan, depth: 4 mm)
+
+  // Air in at the nose and out at the tail
+  sketch grille_plan on xz {
+    one = slot(from: [-3.5 mm, 14 mm], to: [3.5 mm, 25 mm], width: 5 mm)
+    outline = repeat(one, at: row(from: [-49.5 mm, 0], to: [49.5 mm, 0], count: 10))
+  }
+  grille = cut(grille_plan)
+
+  // Notch over the antenna tongue
+  sketch notch_plan on xz(-90 mm) { outline = rect(17 mm, 20 mm, center: [0, 0], corner: 2 mm) }
+  antenna_notch = cut(notch_plan, depth: 20 mm)
+
+  // Recess for the power switch, over the free space between the rear motors
+  let sw_floor = top_z - sw.sink
+  sketch tub_low on xy(sw_floor - sw.panel) { outline = rect(sw.cut_long + 8 mm, sw.cut_wide + 8 mm, center: [0, sw.at_y], corner: 3 mm) }
+  sketch tub_top on xy(top_z - 0.4 mm) { outline = rect(sw.cut_long + 14 mm, sw.cut_wide + 14 mm, center: [0, sw.at_y], corner: 4 mm) }
+  switch_tub = loft([tub_low, tub_top])
+  sketch envelope on yz { outline = polygon([[-nose, 4.5 mm], [nose, 4.5 mm], [nose, slope - nose], [slope - top_z, top_z], [top_z - slope, top_z], [-nose, slope - nose]]) }
+  tub_trim = cut(envelope, outside: true)
+  sketch dish_low on xy(sw_floor) { outline = rect(sw.cut_long + 3.6 mm, sw.cut_wide + 3.6 mm, center: [0, sw.at_y], corner: 1.6 mm) }
+  sketch dish_top on xy(top_z + 1 mm) { outline = rect(sw.cut_long + 10.4 mm, sw.cut_wide + 10.4 mm, center: [0, sw.at_y], corner: 3 mm) }
+  switch_dish = cut(loft: [dish_low, dish_top])
+  sketch switch_plan on xy(sw_floor + 1 mm) { outline = rect(sw.cut_long, sw.cut_wide, center: [0, sw.at_y]) }
+  switch_hole = cut(switch_plan, depth: sw.panel + 3 mm)
+
+  // Battery flap in the nose slope, in front of the XT60. It bends along its top edge.
+  let fx = 6.7 mm
+  let fy = 80.5 mm
+  let n = 0.70710678
+  frame flap_at = place(origin: [fx, -fy, slope - fy], z: [0, -n, n], x: [1, 0, 0])
+  sketch flap_gap on flap_at {
+    // why: the slanted lower corners let the wall below close over the opening without supports
+    outer = polygon([[-26.6 mm, 13.4 mm], [-26.6 mm, -0.4 mm], [-12.4 mm, -14.6 mm], [12.4 mm, -14.6 mm], [26.6 mm, -0.4 mm], [26.6 mm, 13.4 mm]])
+    inner = polygon([[-26 mm, 20 mm], [-26 mm, -0.1 mm], [-12.1 mm, -14 mm], [12.1 mm, -14 mm], [26 mm, -0.1 mm], [26 mm, 20 mm]])
+    outline = outer - inner + circle(r: 5 mm, center: [0, -14.2 mm])
+  }
+  flap_edge = cut(flap_gap, depth: 2.5 mm)
+  sketch hinge_plan on flap_at { outline = rect(53.2 mm, 3 mm, center: [0, 11.9 mm]) }
+  live_hinge = cut(hinge_plan, depth: 0.8 mm)
+  // Two tongues tuck behind the wall below, so the flap must be bowed to open. Side rails stop it going in.
+  frame behind = place(origin: [fx, -fy + 3.2 mm * n, slope - fy - 3.2 mm * n], z: [0, -n, n], x: [1, 0, 0])
+  sketch root_plan on behind {
+    rail_root = polygon([[27 mm, 0], [30 mm, -3 mm], [30 mm, 9 mm], [27 mm, 6 mm]])
+    outline = repeat(rect(6 mm, 4 mm), at: [[-8.6 mm, -11 mm], [8.6 mm, -11 mm]]) + rail_root + mirror(rail_root, across: y) }
+  tuck_roots = extrude(root_plan, 2 mm)
+  sketch tuck_plan on behind {
+    rail = polygon([[24.6 mm, 0], [30 mm, -5.4 mm], [30 mm, 9 mm], [24.6 mm, 3.6 mm]])
+    outline = repeat(rect(6 mm, 8.4 mm, corner: 1 mm), at: [[-8.6 mm, -13.2 mm], [8.6 mm, -13.2 mm]]) + rail + mirror(rail, across: y) }
+  tuck_tongues = extrude(tuck_plan, 1.2 mm)
+
+  // Team name, sunk into the roof
+  sketch name_plan on xy(top_z) { words = text("PATHFINDERS", height: 11 mm, font: bold, at: [0, -43 mm], align: center) }
+  name = cut(name_plan, depth: 0.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

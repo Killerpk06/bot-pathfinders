@@ -1,0 +1,22 @@
+partdown 3
+part "M3 standoffs and spacers" {
+  bought
+  designation "4 x M3 x 30 mm brass standoff, 9 mm washers, 2.2 mm spacers, 8 x M3 screws"
+  material "360 brass"
+  color "#d2a845"
+  let spots = [[-4.5 mm, -41 mm], [47.5 mm, -41 mm], [-4.5 mm, 41 mm], [47.5 mm, 41 mm]]
+  // Spacer passes through the tray, so the metal stack is what the screw clamps
+  sketch spacer_plan on xy(2 mm) { outline = repeat(circle(d: 6 mm), at: spots) }
+  spacers = extrude(spacer_plan, 2.2 mm)
+  sketch washer_plan on xy(4.2 mm) { outline = repeat(circle(d: 9 mm), at: spots) }
+  washers = extrude(washer_plan, 0.8 mm)
+  sketch post_plan on xy(5 mm) { outline = repeat(ngon(6, across: 5.5 mm), at: spots) }
+  posts = extrude(post_plan, 30 mm)
+  sketch shank_plan on xy(-1.7 mm) { outline = repeat(circle(d: 3 mm), at: spots) }
+  shanks = extrude(shank_plan, 38.6 mm)
+  sketch head_plan on xy(-1.7 mm) { outline = repeat(circle(d: 5.7 mm), at: spots) }
+  low_heads = extrude(head_plan, 1.7 mm)
+  sketch top_plan on xy(36.6 mm) { outline = repeat(circle(d: 5.7 mm), at: spots) }
+  top_heads = extrude(top_plan, 1.7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

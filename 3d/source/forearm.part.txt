@@ -1,0 +1,17 @@
+partdown 3
+part "Forearm" {
+  made by print(walls: 5, infill: 60)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // Drawn in the arm's own plane: x forward, y up, z across the car
+  sketch plan on xy(-3.4 mm) {
+    outline = slot(from: [-25 mm, 0], to: [90 mm, 0], width: 11 mm) + circle(r: 7.5 mm) - repeat(circle(d: 3.2 mm), at: [[-25 mm, 0], [0, 0], [90 mm, 0]])
+  }
+  beam = extrude(plan, 6 mm)
+  frame elbow = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tail = place(origin: [-25.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [90.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [-25.000 mm, 0.000 mm, -8.600 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(beam.bottom, at: [0, 0])
+}

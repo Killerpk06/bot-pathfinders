@@ -1,0 +1,13 @@
+partdown 3
+part "Battery plug" {
+  bought
+  designation ""
+  mass 5 g
+  color "#f2c230"
+  // rough: the XT60 on the pack's own lead with its sleeve, mated to the board
+  sketch plan on xz(51.1 mm) { outline = rect(16 mm, 8 mm, center: [6.7 mm, 40.65 mm], corner: 1.5 mm) }
+  plug = extrude(plan, 16 mm)
+  sketch sleeve_plan on plug.front { outline = rect(13 mm, 6 mm, center: [6.7 mm, 40.65 mm], corner: 2 mm) }
+  sleeve = extrude(sleeve_plan, 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

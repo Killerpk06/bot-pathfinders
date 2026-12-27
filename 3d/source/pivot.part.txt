@@ -1,0 +1,15 @@
+partdown 3
+part "M3 pivot screw" {
+  bought
+  designation "M3 low-head screw with nyloc nut"
+  mass 1.4 g
+  color "#c9ccd0"
+  param length = 12 mm in 6..26 mm "Grip length"
+  sketch rod_plan on xy { outline = circle(d: 3 mm) }
+  rod = extrude(rod_plan, length + 2.6 mm)
+  sketch head_plan on xy { outline = circle(d: 5.7 mm) }
+  head = extrude(head_plan, 1.7 mm, down: true)
+  sketch nut_plan on xy(length) { outline = ngon(6, across: 5.5 mm) }
+  nut = extrude(nut_plan, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

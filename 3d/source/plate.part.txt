@@ -1,0 +1,23 @@
+partdown 3
+part "H plate" {
+  bought
+  designation "Existing H plate, drill four 3.2 mm holes"
+  material "1018 steel"
+  color "#6d7278"
+  // rough: thickness and metal are guesses. The outline and clamp holes come from the owner's DXF.
+  param thick = 2 mm in 1.5..5 mm "Thickness"
+  param pcb_hole_d = 3.2 mm in 3..4 mm "New PCB holes"
+  sketch plan on xy {
+    outline = polygon([[87.5 mm, -92.59 mm], [87.5 mm, -52.59 mm], [57.5 mm, -52.59 mm], [57.28 mm, -50.3 mm], [57.28 mm, 52.59 mm], [87.5 mm, 52.59 mm], [87.5 mm, 92.59 mm], [-87.5 mm, 92.59 mm], [-87.5 mm, 52.59 mm], [-57.5 mm, 52.59 mm], [-57.26 mm, 51.81 mm], [-57.26 mm, -52.59 mm], [-87.5 mm, -52.59 mm], [-87.5 mm, -92.59 mm]])
+  }
+  plate = extrude(plan, thick)
+  // The 32 clamp holes already in the plate
+  clamp_holes = hole(plate.top, at: mirrored([[64.3 mm, 57.69 mm], [70.3 mm, 57.69 mm], [76.3 mm, 57.69 mm], [82.3 mm, 57.69 mm], [64.3 mm, 87.49 mm], [70.3 mm, 87.49 mm], [76.3 mm, 87.49 mm], [82.3 mm, 87.49 mm]], across: both), d: 3 mm)
+  // Four new holes for the PCB standoffs
+  pcb_holes = hole(plate.top, at: [[-4.5 mm, -41 mm], [47.5 mm, -41 mm], [-4.5 mm, 41 mm], [47.5 mm, 41 mm]], d: pcb_hole_d)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_a = place(origin: [86 mm, -72.6 mm, 22.2 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_b = place(origin: [-86 mm, -72.6 mm, 22.2 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame motor_c = place(origin: [86 mm, 72.6 mm, 22.2 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_d = place(origin: [-86 mm, 72.6 mm, 22.2 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}
