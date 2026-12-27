@@ -1,0 +1,2033 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Servo force, grip and motor torque are typical. Race scenes hide the arm but still carry its 0.5 kg.",
+ "place": "park",
+ "design": {
+  "at": [
+   0,
+   "900 mm",
+   "30.6 mm"
+  ],
+  "standIns": {
+   "tyre_fl": [
+    {
+     "cylinder": [
+      "tyre_fl.d",
+      "tyre_fl.width - 4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "tyre_fl.width / 2"
+     ]
+    }
+   ],
+   "tyre_fr": [
+    {
+     "cylinder": [
+      "tyre_fr.d",
+      "tyre_fr.width - 4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "tyre_fr.width / 2"
+     ]
+    }
+   ],
+   "tyre_rl": [
+    {
+     "cylinder": [
+      "tyre_rl.d",
+      "tyre_rl.width - 4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "tyre_rl.width / 2"
+     ]
+    }
+   ],
+   "tyre_rr": [
+    {
+     "cylinder": [
+      "tyre_rr.d",
+      "tyre_rr.width - 4 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "tyre_rr.width / 2"
+     ]
+    }
+   ],
+   "rim_fl": [],
+   "rim_fr": [],
+   "rim_rl": [],
+   "rim_rr": [],
+   "nut_fl": [],
+   "nut_fr": [],
+   "nut_rl": [],
+   "nut_rr": []
+  }
+ },
+ "joints": {
+  "wheel_fl": {
+   "sound": "motor"
+  },
+  "wheel_fr": {
+   "sound": "motor"
+  },
+  "wheel_rl": {
+   "sound": "motor"
+  },
+  "wheel_rr": {
+   "sound": "motor"
+  }
+ },
+ "props": {
+  "ramp": {
+   "fixed": true,
+   "material": "plywood",
+   "color": "#3b3f45",
+   "at": [
+    0,
+    "-200 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "90 deg"
+   ],
+   "shapes": [
+    {
+     "prism": [
+      [
+       "-550 mm",
+       0
+      ],
+      [
+       "550 mm",
+       0
+      ],
+      [
+       "150 mm",
+       "107 mm"
+      ],
+      [
+       "-150 mm",
+       "107 mm"
+      ]
+     ],
+     "width": "600 mm"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "design": {
+   "kind": "claw",
+   "at": [
+    0,
+    0,
+    "40 mm"
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "55 deg",
+   "14 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   0,
+   "20 mm"
+  ],
+  "span": "1100 mm"
+ },
+ "scenes": [
+  {
+   "title": "Cube in the hole",
+   "duration": "13.0 s",
+   "expect": [
+    "design stays upright",
+    "cube on floor",
+    "arm.jaws fails at 3.6 s"
+   ],
+   "inputs": [
+    "95 mm <= tyre_fl.d <= 115 mm"
+   ],
+   "design": {
+    "at": [
+     0,
+     0,
+     "30.3 mm"
+    ],
+    "standIns": {
+     "tyre_fl": [
+      {
+       "cylinder": [
+        "tyre_fl.d",
+        "tyre_fl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fl.width / 2"
+       ]
+      }
+     ],
+     "tyre_fr": [
+      {
+       "cylinder": [
+        "tyre_fr.d",
+        "tyre_fr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fr.width / 2"
+       ]
+      }
+     ],
+     "tyre_rl": [
+      {
+       "cylinder": [
+        "tyre_rl.d",
+        "tyre_rl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rl.width / 2"
+       ]
+      }
+     ],
+     "tyre_rr": [
+      {
+       "cylinder": [
+        "tyre_rr.d",
+        "tyre_rr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rr.width / 2"
+       ]
+      }
+     ],
+     "rim_fl": [],
+     "rim_fr": [],
+     "rim_rl": [],
+     "rim_rr": [],
+     "nut_fl": [],
+     "nut_fr": [],
+     "nut_rl": [],
+     "nut_rr": [],
+     "arm.finger_a": [
+      {
+       "box": [
+        "30 mm",
+        "5 mm",
+        "28.2 mm"
+       ],
+       "at": [
+        "21 mm",
+        "-1.5 mm",
+        "19.4 mm"
+       ]
+      }
+     ],
+     "arm.finger_b": [
+      {
+       "box": [
+        "30 mm",
+        "5 mm",
+        "28.2 mm"
+       ],
+       "at": [
+        "21 mm",
+        "1.5 mm",
+        "19.4 mm"
+       ]
+      }
+     ]
+    }
+   },
+   "joints": {
+    "wheel_fl": {
+     "friction": "0.3 N·m",
+     "sound": "plain"
+    },
+    "wheel_fr": {
+     "friction": "0.3 N·m",
+     "sound": "plain"
+    },
+    "wheel_rl": {
+     "friction": "0.3 N·m",
+     "sound": "plain"
+    },
+    "wheel_rr": {
+     "friction": "0.3 N·m",
+     "sound": "plain"
+    },
+    "arm.turn": {
+     "sound": "motor"
+    },
+    "arm.shoulder": {
+     "sound": "motor"
+    },
+    "arm.elbow": {
+     "sound": "motor"
+    },
+    "arm.jaws": {
+     "sound": "motor"
+    }
+   },
+   "props": {
+    "ramp": null,
+    "cube": {
+     "material": "wood",
+     "color": "#3f6fd8",
+     "mass": "100 g",
+     "at": [
+      "-80.7 mm",
+      "-291.9 mm",
+      "22.7 mm"
+     ],
+     "shapes": [
+      {
+       "box": [
+        "45.0 mm",
+        "45.0 mm",
+        "45.0 mm"
+       ],
+       "round": "1.5 mm"
+      }
+     ],
+     "turn": [
+      0,
+      0,
+      "-28 deg"
+     ]
+    },
+    "target": {
+     "material": "plywood",
+     "color": "#e8e2d2",
+     "fixed": true,
+     "at": [
+      "86.0 mm",
+      "-289.0 mm",
+      "10.0 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      "30 deg"
+     ],
+     "shapes": [
+      {
+       "box": [
+        "104 mm",
+        "25.0 mm",
+        "20.0 mm"
+       ],
+       "at": [
+        0,
+        "39.5 mm",
+        0
+       ]
+      },
+      {
+       "box": [
+        "104 mm",
+        "25.0 mm",
+        "20.0 mm"
+       ],
+       "at": [
+        0,
+        "-39.5 mm",
+        0
+       ]
+      },
+      {
+       "box": [
+        "25.0 mm",
+        "54 mm",
+        "20.0 mm"
+       ],
+       "at": [
+        "39.5 mm",
+        0,
+        0
+       ]
+      },
+      {
+       "box": [
+        "25.0 mm",
+        "54 mm",
+        "20.0 mm"
+       ],
+       "at": [
+        "-39.5 mm",
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     "28 deg",
+     "20 deg"
+    ],
+    "at": [
+     0,
+     "-190 mm",
+     "60 mm"
+    ],
+    "span": "560 mm"
+   },
+   "steps": [
+    {
+     "t": "0.50 s",
+     "for": "0.8 s",
+     "drive": "arm.jaws",
+     "to": "-44.00 deg",
+     "most": "0.3 N·m",
+     "hold": "2.30 s",
+     "button": "Pick and place"
+    },
+    {
+     "t": "0.50 s",
+     "for": "0.8 s",
+     "drive": "arm.shoulder",
+     "to": "101.80 deg",
+     "most": "0.88 N·m",
+     "hold": "1.10 s"
+    },
+    {
+     "t": "0.50 s",
+     "for": "0.8 s",
+     "drive": "arm.elbow",
+     "to": "-11.91 deg",
+     "most": "0.88 N·m",
+     "hold": "1.10 s"
+    },
+    {
+     "t": "1.30 s",
+     "for": "0.9 s",
+     "drive": "arm.turn",
+     "to": "-28.00 deg",
+     "most": "0.5 N·m",
+     "hold": "3.45 s"
+    },
+    {
+     "t": "2.40 s",
+     "for": "0.35 s",
+     "drive": "arm.shoulder",
+     "to": "93.31 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "2.40 s",
+     "for": "0.35 s",
+     "drive": "arm.elbow",
+     "to": "-32.35 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "2.75 s",
+     "for": "0.35 s",
+     "drive": "arm.shoulder",
+     "to": "83.80 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "2.75 s",
+     "for": "0.35 s",
+     "drive": "arm.elbow",
+     "to": "-46.07 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "3.10 s",
+     "for": "0.35 s",
+     "drive": "arm.shoulder",
+     "to": "72.87 deg",
+     "most": "0.88 N·m",
+     "hold": "1.00 s"
+    },
+    {
+     "t": "3.10 s",
+     "for": "0.35 s",
+     "drive": "arm.elbow",
+     "to": "-58.41 deg",
+     "most": "0.88 N·m",
+     "hold": "1.00 s"
+    },
+    {
+     "t": "3.60 s",
+     "for": "0.6 s",
+     "drive": "arm.jaws",
+     "to": "-24.00 deg",
+     "most": "0.15 N·m",
+     "hold": "5.85 s"
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.4 s",
+     "drive": "arm.shoulder",
+     "to": "83.80 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "4.45 s",
+     "for": "0.4 s",
+     "drive": "arm.elbow",
+     "to": "-46.07 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "4.85 s",
+     "for": "0.4 s",
+     "drive": "arm.shoulder",
+     "to": "96.61 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "4.85 s",
+     "for": "0.4 s",
+     "drive": "arm.elbow",
+     "to": "-26.21 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "5.25 s",
+     "for": "0.4 s",
+     "drive": "arm.shoulder",
+     "to": "102.47 deg",
+     "most": "0.88 N·m",
+     "hold": "1.75 s"
+    },
+    {
+     "t": "5.25 s",
+     "for": "0.4 s",
+     "drive": "arm.elbow",
+     "to": "-8.54 deg",
+     "most": "0.88 N·m",
+     "hold": "1.75 s"
+    },
+    {
+     "t": "5.65 s",
+     "for": "1.4 s",
+     "drive": "arm.turn",
+     "to": "30.00 deg",
+     "most": "0.5 N·m",
+     "hold": "60 s"
+    },
+    {
+     "t": "7.40 s",
+     "for": "0.45 s",
+     "drive": "arm.shoulder",
+     "to": "98.31 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "7.40 s",
+     "for": "0.45 s",
+     "drive": "arm.elbow",
+     "to": "-22.50 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "7.85 s",
+     "for": "0.45 s",
+     "drive": "arm.shoulder",
+     "to": "92.36 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "7.85 s",
+     "for": "0.45 s",
+     "drive": "arm.elbow",
+     "to": "-33.93 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "8.30 s",
+     "for": "0.45 s",
+     "drive": "arm.shoulder",
+     "to": "85.71 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "8.30 s",
+     "for": "0.45 s",
+     "drive": "arm.elbow",
+     "to": "-43.60 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "8.75 s",
+     "for": "0.45 s",
+     "drive": "arm.shoulder",
+     "to": "78.95 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "8.75 s",
+     "for": "0.45 s",
+     "drive": "arm.elbow",
+     "to": "-51.86 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "9.20 s",
+     "for": "0.45 s",
+     "drive": "arm.shoulder",
+     "to": "75.21 deg",
+     "most": "0.88 N·m",
+     "hold": "1.10 s"
+    },
+    {
+     "t": "9.20 s",
+     "for": "0.45 s",
+     "drive": "arm.elbow",
+     "to": "-55.97 deg",
+     "most": "0.88 N·m",
+     "hold": "1.10 s"
+    },
+    {
+     "t": "10.05 s",
+     "for": "0.5 s",
+     "drive": "arm.jaws",
+     "to": "-42.00 deg",
+     "most": "0.3 N·m",
+     "hold": "60 s"
+    },
+    {
+     "t": "10.75 s",
+     "for": "0.35 s",
+     "drive": "arm.shoulder",
+     "to": "86.94 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "10.75 s",
+     "for": "0.35 s",
+     "drive": "arm.elbow",
+     "to": "-41.97 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "11.10 s",
+     "for": "0.35 s",
+     "drive": "arm.shoulder",
+     "to": "98.31 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "11.10 s",
+     "for": "0.35 s",
+     "drive": "arm.elbow",
+     "to": "-22.50 deg",
+     "most": "0.88 N·m"
+    },
+    {
+     "t": "11.45 s",
+     "for": "0.35 s",
+     "drive": "arm.shoulder",
+     "to": "102.47 deg",
+     "most": "0.88 N·m",
+     "hold": "60 s"
+    },
+    {
+     "t": "11.45 s",
+     "for": "0.35 s",
+     "drive": "arm.elbow",
+     "to": "-8.54 deg",
+     "most": "0.88 N·m",
+     "hold": "60 s"
+    }
+   ]
+  },
+  {
+   "title": "Over the ramp",
+   "duration": "7 s",
+   "expect": [
+    "travel of design over 1.5 m",
+    "design stays upright"
+   ],
+   "inputs": [
+    "95 mm <= tyre_fl.d <= 115 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Speed",
+     "speed": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.arm_base",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.turret",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.upper_arm",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.forearm",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.crank",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.rod",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_plate",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_low",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_high",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.gripper",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_drive",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_idle",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.finger_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.finger_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.pad_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.pad_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.buck",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_follow_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_follow_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_turn",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_turn",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_shoulder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_shoulder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_elbow",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_elbow",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_grip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_grip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.thumbs",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.elbow_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.crank_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.tail_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.low_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.high_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.wrist_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.grip_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.anchor_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.idle_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fol_pin_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fol_pin_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_c",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_d",
+     "opacity": 0
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_fl",
+     "to": "6 rev",
+     "most": "0.4 N·m",
+     "button": "Drive over the ramp",
+     "restarts": true
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_rl",
+     "to": "6 rev",
+     "most": "0.4 N·m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_fr",
+     "to": "-6 rev",
+     "most": "0.4 N·m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_rr",
+     "to": "-6 rev",
+     "most": "0.4 N·m"
+    }
+   ],
+   "design": {
+    "at": [
+     0,
+     "900 mm",
+     "30.6 mm"
+    ],
+    "standIns": {
+     "tyre_fl": [
+      {
+       "cylinder": [
+        "tyre_fl.d",
+        "tyre_fl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fl.width / 2"
+       ]
+      }
+     ],
+     "tyre_fr": [
+      {
+       "cylinder": [
+        "tyre_fr.d",
+        "tyre_fr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fr.width / 2"
+       ]
+      }
+     ],
+     "tyre_rl": [
+      {
+       "cylinder": [
+        "tyre_rl.d",
+        "tyre_rl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rl.width / 2"
+       ]
+      }
+     ],
+     "tyre_rr": [
+      {
+       "cylinder": [
+        "tyre_rr.d",
+        "tyre_rr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rr.width / 2"
+       ]
+      }
+     ],
+     "rim_fl": [],
+     "rim_fr": [],
+     "rim_rl": [],
+     "rim_rr": [],
+     "nut_fl": [],
+     "nut_fr": [],
+     "nut_rl": [],
+     "nut_rr": [],
+     "arm.arm_base": [],
+     "arm.turret": [],
+     "arm.upper_arm": [],
+     "arm.forearm": [],
+     "arm.crank": [],
+     "arm.rod": [],
+     "arm.level_plate": [],
+     "arm.level_low": [],
+     "arm.level_high": [],
+     "arm.gripper": [],
+     "arm.jaw_drive": [],
+     "arm.jaw_idle": [],
+     "arm.finger_a": [],
+     "arm.finger_b": [],
+     "arm.pad_a": [],
+     "arm.pad_b": [],
+     "arm.buck": [],
+     "arm.jaw_follow_a": [],
+     "arm.jaw_follow_b": [],
+     "arm.servo_turn": [],
+     "arm.horn_turn": [],
+     "arm.servo_shoulder": [],
+     "arm.horn_shoulder": [],
+     "arm.servo_elbow": [],
+     "arm.horn_elbow": [],
+     "arm.servo_grip": [],
+     "arm.horn_grip": [],
+     "arm.thumbs": [],
+     "arm.elbow_pin": [],
+     "arm.crank_pin": [],
+     "arm.tail_pin": [],
+     "arm.low_pin": [],
+     "arm.high_pin": [],
+     "arm.wrist_pin": [],
+     "arm.grip_pin": [],
+     "arm.anchor_pin": [],
+     "arm.idle_pin": [],
+     "arm.fol_pin_a": [],
+     "arm.fol_pin_b": [],
+     "arm.fin_pin_a": [],
+     "arm.fin_pin_b": [],
+     "arm.fin_pin_c": [],
+     "arm.fin_pin_d": []
+    }
+   },
+   "joints": {
+    "wheel_fl": {
+     "sound": "motor"
+    },
+    "wheel_fr": {
+     "sound": "motor"
+    },
+    "wheel_rl": {
+     "sound": "motor"
+    },
+    "wheel_rr": {
+     "sound": "motor"
+    },
+    "arm.turn": {
+     "friction": "3 N·m"
+    },
+    "arm.shoulder": {
+     "friction": "3 N·m"
+    },
+    "arm.elbow": {
+     "friction": "3 N·m"
+    },
+    "arm.jaws": {
+     "friction": "3 N·m"
+    }
+   }
+  },
+  {
+   "title": "On its back",
+   "duration": "7 s",
+   "expect": [
+    "travel of design over 1.5 m"
+   ],
+   "inputs": [
+    "95 mm <= tyre_fl.d <= 115 mm",
+    "cover.top_z <= 60 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Speed",
+     "speed": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.arm_base",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.turret",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.upper_arm",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.forearm",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.crank",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.rod",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_plate",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_low",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_high",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.gripper",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_drive",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_idle",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.finger_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.finger_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.pad_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.pad_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.buck",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_follow_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_follow_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_turn",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_turn",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_shoulder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_shoulder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_elbow",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_elbow",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_grip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_grip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.thumbs",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.elbow_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.crank_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.tail_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.low_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.high_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.wrist_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.grip_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.anchor_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.idle_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fol_pin_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fol_pin_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_c",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_d",
+     "opacity": 0
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_fl",
+     "to": "-6 rev",
+     "most": "0.4 N·m",
+     "button": "Drive upside down",
+     "restarts": true
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_rl",
+     "to": "-6 rev",
+     "most": "0.4 N·m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_fr",
+     "to": "6 rev",
+     "most": "0.4 N·m"
+    },
+    {
+     "t": "0.5 s",
+     "for": "5 s",
+     "drive": "wheel_rr",
+     "to": "6 rev",
+     "most": "0.4 N·m"
+    }
+   ],
+   "design": {
+    "at": [
+     0,
+     "900 mm",
+     "76 mm"
+    ],
+    "turn": [
+     0,
+     "180 deg",
+     0
+    ],
+    "standIns": {
+     "tyre_fl": [
+      {
+       "cylinder": [
+        "tyre_fl.d",
+        "tyre_fl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fl.width / 2"
+       ]
+      }
+     ],
+     "tyre_fr": [
+      {
+       "cylinder": [
+        "tyre_fr.d",
+        "tyre_fr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fr.width / 2"
+       ]
+      }
+     ],
+     "tyre_rl": [
+      {
+       "cylinder": [
+        "tyre_rl.d",
+        "tyre_rl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rl.width / 2"
+       ]
+      }
+     ],
+     "tyre_rr": [
+      {
+       "cylinder": [
+        "tyre_rr.d",
+        "tyre_rr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rr.width / 2"
+       ]
+      }
+     ],
+     "rim_fl": [],
+     "rim_fr": [],
+     "rim_rl": [],
+     "rim_rr": [],
+     "nut_fl": [],
+     "nut_fr": [],
+     "nut_rl": [],
+     "nut_rr": [],
+     "arm.arm_base": [],
+     "arm.turret": [],
+     "arm.upper_arm": [],
+     "arm.forearm": [],
+     "arm.crank": [],
+     "arm.rod": [],
+     "arm.level_plate": [],
+     "arm.level_low": [],
+     "arm.level_high": [],
+     "arm.gripper": [],
+     "arm.jaw_drive": [],
+     "arm.jaw_idle": [],
+     "arm.finger_a": [],
+     "arm.finger_b": [],
+     "arm.pad_a": [],
+     "arm.pad_b": [],
+     "arm.buck": [],
+     "arm.jaw_follow_a": [],
+     "arm.jaw_follow_b": [],
+     "arm.servo_turn": [],
+     "arm.horn_turn": [],
+     "arm.servo_shoulder": [],
+     "arm.horn_shoulder": [],
+     "arm.servo_elbow": [],
+     "arm.horn_elbow": [],
+     "arm.servo_grip": [],
+     "arm.horn_grip": [],
+     "arm.thumbs": [],
+     "arm.elbow_pin": [],
+     "arm.crank_pin": [],
+     "arm.tail_pin": [],
+     "arm.low_pin": [],
+     "arm.high_pin": [],
+     "arm.wrist_pin": [],
+     "arm.grip_pin": [],
+     "arm.anchor_pin": [],
+     "arm.idle_pin": [],
+     "arm.fol_pin_a": [],
+     "arm.fol_pin_b": [],
+     "arm.fin_pin_a": [],
+     "arm.fin_pin_b": [],
+     "arm.fin_pin_c": [],
+     "arm.fin_pin_d": []
+    }
+   },
+   "joints": {
+    "wheel_fl": {
+     "sound": "motor"
+    },
+    "wheel_fr": {
+     "sound": "motor"
+    },
+    "wheel_rl": {
+     "sound": "motor"
+    },
+    "wheel_rr": {
+     "sound": "motor"
+    },
+    "arm.turn": {
+     "friction": "3 N·m"
+    },
+    "arm.shoulder": {
+     "friction": "3 N·m"
+    },
+    "arm.elbow": {
+     "friction": "3 N·m"
+    },
+    "arm.jaws": {
+     "friction": "3 N·m"
+    }
+   }
+  },
+  {
+   "title": "Knocked over",
+   "duration": "9 s",
+   "expect": [
+    "travel of design over 1 m",
+    "design tips"
+   ],
+   "inputs": [
+    "95 mm <= tyre_fl.d <= 115 mm",
+    "cover.top_z <= 60 mm"
+   ],
+   "props": {
+    "ramp": null
+   },
+   "readouts": [
+    {
+     "name": "Speed",
+     "speed": "design"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.arm_base",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.turret",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.upper_arm",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.forearm",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.crank",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.rod",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_plate",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_low",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.level_high",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.gripper",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_drive",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_idle",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.finger_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.finger_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.pad_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.pad_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.buck",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_follow_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.jaw_follow_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_turn",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_turn",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_shoulder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_shoulder",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_elbow",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_elbow",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.servo_grip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.horn_grip",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.thumbs",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.elbow_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.crank_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.tail_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.low_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.high_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.wrist_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.grip_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.anchor_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.idle_pin",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fol_pin_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fol_pin_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_a",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_b",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_c",
+     "opacity": 0
+    },
+    {
+     "t": 0,
+     "for": "0.02 s",
+     "change": "arm.fin_pin_d",
+     "opacity": 0
+    },
+    {
+     "t": "0.5 s",
+     "for": "0.5 s",
+     "push": [
+      "design",
+      "-120 mm",
+      0,
+      "10 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "66 N"
+     ],
+     "reach": "200 mm",
+     "hand": false,
+     "button": "Knock it over"
+    },
+    {
+     "t": "3.5 s",
+     "for": "5 s",
+     "drive": "wheel_fl",
+     "to": "-6 rev",
+     "most": "0.4 N·m",
+     "button": "Keep driving"
+    },
+    {
+     "t": "3.5 s",
+     "for": "5 s",
+     "drive": "wheel_rl",
+     "to": "-6 rev",
+     "most": "0.4 N·m"
+    },
+    {
+     "t": "3.5 s",
+     "for": "5 s",
+     "drive": "wheel_fr",
+     "to": "6 rev",
+     "most": "0.4 N·m"
+    },
+    {
+     "t": "3.5 s",
+     "for": "5 s",
+     "drive": "wheel_rr",
+     "to": "6 rev",
+     "most": "0.4 N·m"
+    }
+   ],
+   "design": {
+    "at": [
+     0,
+     "900 mm",
+     "30.6 mm"
+    ],
+    "standIns": {
+     "tyre_fl": [
+      {
+       "cylinder": [
+        "tyre_fl.d",
+        "tyre_fl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fl.width / 2"
+       ]
+      }
+     ],
+     "tyre_fr": [
+      {
+       "cylinder": [
+        "tyre_fr.d",
+        "tyre_fr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_fr.width / 2"
+       ]
+      }
+     ],
+     "tyre_rl": [
+      {
+       "cylinder": [
+        "tyre_rl.d",
+        "tyre_rl.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rl.width / 2"
+       ]
+      }
+     ],
+     "tyre_rr": [
+      {
+       "cylinder": [
+        "tyre_rr.d",
+        "tyre_rr.width - 4 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "tyre_rr.width / 2"
+       ]
+      }
+     ],
+     "rim_fl": [],
+     "rim_fr": [],
+     "rim_rl": [],
+     "rim_rr": [],
+     "nut_fl": [],
+     "nut_fr": [],
+     "nut_rl": [],
+     "nut_rr": [],
+     "arm.arm_base": [],
+     "arm.turret": [],
+     "arm.upper_arm": [],
+     "arm.forearm": [],
+     "arm.crank": [],
+     "arm.rod": [],
+     "arm.level_plate": [],
+     "arm.level_low": [],
+     "arm.level_high": [],
+     "arm.gripper": [],
+     "arm.jaw_drive": [],
+     "arm.jaw_idle": [],
+     "arm.finger_a": [],
+     "arm.finger_b": [],
+     "arm.pad_a": [],
+     "arm.pad_b": [],
+     "arm.buck": [],
+     "arm.jaw_follow_a": [],
+     "arm.jaw_follow_b": [],
+     "arm.servo_turn": [],
+     "arm.horn_turn": [],
+     "arm.servo_shoulder": [],
+     "arm.horn_shoulder": [],
+     "arm.servo_elbow": [],
+     "arm.horn_elbow": [],
+     "arm.servo_grip": [],
+     "arm.horn_grip": [],
+     "arm.thumbs": [],
+     "arm.elbow_pin": [],
+     "arm.crank_pin": [],
+     "arm.tail_pin": [],
+     "arm.low_pin": [],
+     "arm.high_pin": [],
+     "arm.wrist_pin": [],
+     "arm.grip_pin": [],
+     "arm.anchor_pin": [],
+     "arm.idle_pin": [],
+     "arm.fol_pin_a": [],
+     "arm.fol_pin_b": [],
+     "arm.fin_pin_a": [],
+     "arm.fin_pin_b": [],
+     "arm.fin_pin_c": [],
+     "arm.fin_pin_d": []
+    }
+   },
+   "joints": {
+    "wheel_fl": {
+     "sound": "motor"
+    },
+    "wheel_fr": {
+     "sound": "motor"
+    },
+    "wheel_rl": {
+     "sound": "motor"
+    },
+    "wheel_rr": {
+     "sound": "motor"
+    },
+    "arm.turn": {
+     "friction": "3 N·m"
+    },
+    "arm.shoulder": {
+     "friction": "3 N·m"
+    },
+    "arm.elbow": {
+     "friction": "3 N·m"
+    },
+    "arm.jaws": {
+     "friction": "3 N·m"
+    }
+   }
+  }
+ ],
+ "floor": {
+  "z": 0
+ }
+}
