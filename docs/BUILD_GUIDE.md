@@ -48,8 +48,20 @@ Unplug the battery for storage and charging; the switch alone leaves the XT60 si
 ## Drilling the plate
 Four M3 holes for the 60 x 90 mm PCB, 52 x 82 mm apart. Measured from the plate centre: X -4.5 and 47.5, Y +41 and -41. They are already in `Robo_Race_chasis_with_PCB_holes.dxf`. Lay the empty PCB on the plate to check before drilling. The sample arm needs no new holes.
 
-## Printing (TPU 95A, no supports)
-Cover x1, tray x1, BTS stop x1, cover clamp x4. Cover needs about 133 x 190 mm of bed.
+## Printing
+- **TPU 95A, no supports:** cover x1, tray x1, BTS stop x1, cover clamp x4. The cover needs about 133 x 190 mm of bed. Files: `racebot_printed_parts-plate-1-tpu.3mf` and `-2-tpu.3mf` (these plates may also hold the sample arm's jaw pads).
+- **PETG, sample arm only:** `-3-petg.3mf` and `-4-petg.3mf`. Skip these if you are not building the sample arm.
+
+## Switch and battery flap
+- The switch sits in a recess at the back of the roof. The hole is 28 x 22 mm, a guess: **measure your switch before printing the cover.**
+- To unplug the battery, bow the flap on the nose with a finger in its hole and pull the XT60 out. Leave a little slack in the battery lead.
+
+## Fitting your own arm
+- Two printed mounts bolt under the plate on the existing front clamp holes with M3 x 16 screws.
+- An arm bolts to them with four M4 thumb screws. From the plate centre: X +70.3 and -70.3, Y -101 and -114 mm (front is minus Y). The mounts' top is level with the plate's top.
+- The sample arm weighs about 540 g and has only a small tipping margin at full reach with a 150 g cube. Aim lighter or shorter.
+- PCB side: four servo headers, plus the ARM BUCK pads for the servo supply.
+- Put the new arm's joint limits into `racebot_v3.ino` before powering the servos.
 
 ## Balance
 - 2200 mAh pack: centred in its bay.

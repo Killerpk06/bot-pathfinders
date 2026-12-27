@@ -12,6 +12,8 @@ The second build of Team Pathfinders' race bot. The H-plate, motors and wheels s
 
 > **Status: designed, not built yet.** The pictures of the new bot are 3D renders. Read the [build guide](docs/BUILD_GUIDE.md) before ordering, printing or drilling.
 
+<p align="center"><img src="docs/images/turntable.gif" alt="The bot turning as its cover lifts off" width="640"></p>
+
 ## Right way up, or not
 | Cover off | Upside down |
 |---|---|
@@ -69,7 +71,7 @@ Flash [`code/racebot_v3`](code/racebot_v3/racebot_v3.ino) from the Arduino IDE w
 |---|---|
 | [`code`](code) | ESP32 firmware |
 | [`pcb`](pcb) | KiCad files, Gerbers, schematic, parts list, STEP |
-| [`3d/print`](3d/print) | Tray, clamps: TPU 95A (cover file is being finished) |
+| [`3d/print`](3d/print) | Cover, tray, clamps: TPU 95A |
 | [`3d/sample_arm`](3d/sample_arm) | Sample arm: PETG, TPU jaw pads |
 | [`3d/cad`](3d/cad) | Assembly STEP and plate drawing with the PCB holes |
 | [`3d/source`](3d/source) | Editable part files |
