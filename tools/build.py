@@ -14,7 +14,7 @@ def net(n):
 ds = b.GetDesignSettings()
 ds.SetBoardThickness(FromMM(1.6))
 nc = ds.m_NetSettings.m_DefaultNetClass
-nc.SetClearance(FromMM(0.25)); nc.SetTrackWidth(FromMM(0.5))
+nc.SetClearance(FromMM(0.25)); nc.SetTrackWidth(FromMM(0.8))
 nc.SetViaDiameter(FromMM(0.8)); nc.SetViaDrill(FromMM(0.4))
 
 def text(s, x, y, size=1.0, layer=pcbnew.F_SilkS, rot=0, just=0, th=None):
@@ -65,7 +65,8 @@ for cx, cy, a0 in [(R,R,180),(W-R,R,270),(W-R,H-R,0),(R,H-R,90)]:
     pt = lambda a: P(cx + R*math.cos(math.radians(a)), cy + R*math.sin(math.radians(a)))
     s.SetArcGeometry(pt(a0), pt(a0+45), pt(a0+90)); s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(FromMM(.1)); b.Add(s)
 for i, (x, y) in enumerate([(4,4),(56,4),(4,86),(56,86)], 1):
-    lib('MountingHole', 'MountingHole_3.2mm_M3', f'H{i}', 'M3', x, y, 0, {})
+    # plated, with a copper ring on both sides; no net, so the steel chassis stays isolated from the battery
+    custom(f'H{i}', 'M3 plated mounting hole', [('', x, y, 5.6, 5.6, 3.2, None, 'o')])
 
 # ---- ESP32 DevKit V1 30-pin. Antenna toward y=60, USB toward y=0 ----
 right = ['+5V','GND','IO13','IO12','IO14','SERVO4','L_LPWM','L_RPWM','R_RPWM','R_LPWM','IO35','IO34','IO39','IO36','EN']
@@ -123,9 +124,9 @@ lib('Capacitor_SMD', 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder', 'C4', '100nF
 text('C4', 27.0, 9.3, .8); text('C3', 30.4, 10.1, .8)
 
 # ---- silkscreen ----
-box(XR-26.8, 4.6, XR+1.4, 56.4)
+box(XR-26.6, 5.3, XR+1.4, 56.4)
 text('ESP32 30-pin', 21, 22, 1.3); text('USB THIS END', 21, 7, 1.1); text('ANTENNA THIS END', 21, 54, 1.1)
-text('PATHFINDERS', 21, 15.5, 1.5, th=.25); text('racebot carrier v4.1', 21, 18.6, 1.0)
+text('PATHFINDERS', 21, 15.5, 1.5, th=.25); text('racebot carrier v4.2', 21, 18.6, 1.0)
 for k, n in enumerate(['-','+','-','+']): text(n, 51.6, 19.4+7*k+(1.6 if k else 1.9), 1.5, th=.25)
 text('SWITCH', 48.9, 15.6, .9); text('SWITCH', 51.0, 13.6, .9, pcbnew.B_SilkS)
 text('RIGHT', 55.4, 46.6, .9); text('LEFT', 54.9, 50.6, .9)
@@ -141,16 +142,19 @@ for ref, val, x, n in MR:
 for k, t in enumerate(['BAT+','GND','SERVO+','GND']): text(t, 28.6+6.0*k, 79.2, .8)
 text('ARM BUCK', 37.6, 87.0, 1.0)
 for c in range(4): text(f'S{c+1}', 10.2+3.4*c, 80.0, .8)
-for w, t in enumerate(['SIG','V+','GND']): text(t, 7.2, 82.0+2.54*w, .8)
+for w, t in enumerate(['SIG','V+','GND']): text(t, 7.2 if w < 1 else 8.0, 82.0+2.54*w, .8)
 text('SERVOS', 15.3, 78.4, 1.0)
 text('RGB', 3.4, 47.0, 1.0); text('5V G TX RX', 3.9, 33.6, .8); text('R', 5.4, 38.0, .8); text('-', 5.4, 40.3, .8); text('G', 5.4, 42.6, .8); text('B', 5.4, 44.9, .8)
 text('XT60  3S ONLY', 30, 3.0, .9, pcbnew.B_SilkS)
-text('PATHFINDERS', 21, 48, 1.5, pcbnew.B_SilkS, th=.25); text('racebot carrier v4.1', 21, 51, 1.0, pcbnew.B_SilkS)
+text('PATHFINDERS', 21, 48, 1.5, pcbnew.B_SilkS, th=.25); text('racebot carrier v4.2', 21, 51, 1.0, pcbnew.B_SilkS)
 
 for f in b.GetFootprints():
     if f.GetReference() == 'J10':
         for p in f.Pads():
             if p.GetNetname() == 'VSERVO': p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    if f.GetReference() == 'J5':
+        for p in f.Pads():
+            if p.GetNumber() == '2': p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     if f.GetReference() == 'J9':
         for p in f.Pads(): p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     if f.GetReference() == 'U1R':
@@ -162,7 +166,7 @@ def trk(n, layer, w, *pts):
 def via(x, y, n):
     v = pcbnew.PCB_VIA(b); v.SetPosition(P(x, y)); v.SetWidth(FromMM(.9)); v.SetDrill(FromMM(.4)); v.SetNet(net(n)); v.SetLocked(True); b.Add(v)
 # ELRS ground link, and fat stitched links for the TVS and input capacitor
-for q in [(23,40),(23,46),(14.5,28),(20,26),(28,30),(40.5,41.5),(44,41.5),(17,77.6),(31.5,58.5),(26,62),(12,79),(24.5,57),(51.5,87.5)]: via(*q, 'GND')
+for q in [(23,40),(23,46),(14.5,28),(20,26),(28,30),(40.5,41.5),(43,41.5),(17,77.6),(31.5,58.5),(26,62),(12,79),(24.5,57),(51.5,87.5)]: via(*q, 'GND')
 for x in (56.0,57.4,58.8):
     for y in (77.9,79.1): via(x, y, '+BATT')
 # ---- zones ----
@@ -177,7 +181,7 @@ def zone(n, layer, pts, prio=0, solid=True, name=''):
 E = .5
 if '--nozone' not in sys.argv:
     zone('BAT_IN', F_Cu, [(44.8,E),(51.4,E),(51.4,7.6),(59.5,7.6),(59.5,15.2),(52.6,15.2),(51.6,14.6),(44.8,14.6)], 4, True, 'BAT_IN')
-    zone('+BATT', F_Cu, [(45.0,15.6),(59.5,15.6),(59.5,44.6),(48.4,44.6),(48.4,34.5),(44.9,34.5)], 3, True, 'BATT_SWITCHED')
+    zone('+BATT', F_Cu, [(45.0,15.6),(59.5,15.6),(59.5,44.6),(45.6,44.6),(45.6,34.5),(44.9,34.5)], 3, True, 'BATT_SWITCHED')
     zone('+BATT', F_Cu, [(54.6,40),(59.5,40),(59.5,79.9),(55.2,79.9),(55.2,45),(54.6,45)], 3, True, 'BATT_TO_ARM')
     zone('+BATT', B_Cu, [(25.9,77.6),(59.5,77.6),(59.5,81.6),(52.6,81.6),(52.6,79.6),(31.2,79.6),(31.2,85.2),(25.9,85.2)], 6, True, 'BATT_TO_ARM_B')
     zone('GND', B_Cu, [(36.4,7.6),(59.5,7.6),(59.5,44),(36.4,44)], 3, True, 'GND_POWER')
