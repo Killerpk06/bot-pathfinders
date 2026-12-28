@@ -1,37 +1,56 @@
 partdown 3
-part "Turret" {
-  made by print(walls: 4, infill: 30)
+part "Turret, geared turning base" {
+  made by print(walls: 5, infill: 40)
   material "PETG"
   or made by print(process: "SLS"), material "PA12"
   color "#3b434d"
-  // Turning disc with a wall for each of the two lifting servos. Forward is -Y.
-  sketch disc_plan on xy { outline = circle(r: 31 mm) + rect(50.3 mm, 70 mm, center: [2.45 mm, -3 mm], corner: 4 mm) - circle(d: 6 mm) }
-  disc = extrude(disc_plan, 5 mm)
-  horn_screws = hole(disc.top, at: ring(center: [0, 0], d: 14 mm, count: 4, start: 45 deg), d: 2.9 mm, countersink_d: 5.6 mm)
-  sketch wall_a_plan on yz(-22.7 mm) {
-    outline = polygon([[-38 mm, 1 mm], [32 mm, 1 mm], [32 mm, 31 mm], [28 mm, 35 mm], [-26 mm, 35 mm], [-40 mm, 21 mm], [-40 mm, 11 mm]]) - rect(41.3 mm, 20.3 mm, center: [2.05 mm, 21 mm])
+  // Wide deck on the toothed disc, one print
+  // Forward is -Y. Outer walls hold the two lifting servos. The middle wall holds the shoulder axle.
+  sketch gear_plan on xy { outline = gear(32, module: 2 mm, backlash: 0.25 mm, pressure_angle: 25 deg) }
+  gear_disc = extrude(gear_plan, 5 mm)
+  sketch drum_plan on xy(4 mm) { outline = circle(r: 29 mm) }
+  drum = extrude(drum_plan, 3 mm)
+  sketch deck_plan on xy(5.6 mm) { outline = rect(102 mm, 64 mm, center: [8 mm, 2 mm], corner: 8 mm) }
+  deck = extrude(deck_plan, 5 mm)
+  let axle_z = 30 mm
+  sketch wall_a_plan on yz(-33.2 mm) {
+    outline = polygon([[-30 mm, 8 mm], [34 mm, 8 mm], [34 mm, 45 mm], [19 mm, 46.5 mm], [18.4 mm, 47 mm], [5.4 mm, 47 mm], [4.6 mm, 46.5 mm], [-30 mm, 45 mm]]) + circle(r: 6.5 mm, center: [11.917 mm, 46.712 mm]) - rect(41.3 mm, 20.3 mm, center: [2.05 mm, axle_z]) - circle(d: 4.2 mm, center: [11.917 mm, 46.712 mm])
   }
   wall_a = extrude(wall_a_plan, 4.2 mm)
-  sketch wall_b_plan on yz(23.4 mm) {
-    outline = polygon([[-28 mm, 1 mm], [32 mm, 1 mm], [32 mm, 31 mm], [28 mm, 35 mm], [-24 mm, 35 mm], [-28 mm, 31 mm]]) - rect(41.3 mm, 20.3 mm, center: [2.05 mm, 21 mm])
-  }
+  sketch wall_b_plan on yz(45 mm) { outline = rect(64 mm, 37 mm, center: [2 mm, 26.5 mm]) - rect(41.3 mm, 20.3 mm, center: [2.05 mm, axle_z]) }
   wall_b = extrude(wall_b_plan, 4.2 mm)
-  // Cross rib ties the walls together behind the linkage
-  sketch tie_plan on xy(4 mm) { outline = rect(44 mm, 5 mm, center: [2.4 mm, 29 mm]) }
-  tie = extrude(tie_plan, 12 mm)
-  // Room for the crank at its lowest
-  sketch crank_room on disc.top { outline = rect(13.5 mm, 16 mm, center: [9 mm, 17.4 mm], corner: 2 mm) }
-  crank_dip = cut(crank_room, depth: 2.4 mm)
-  ears_a = hole(wall_a.start, at: [[-22.7 mm, 16 mm], [-22.7 mm, 26 mm], [26.8 mm, 16 mm], [26.8 mm, 26 mm]], d: 3.4 mm)
-  ears_b = hole(wall_b.end, at: [[-22.7 mm, 16 mm], [-22.7 mm, 26 mm], [26.8 mm, 16 mm], [26.8 mm, 26 mm]], d: 3.4 mm)
-  sketch level_plan on yz(-22.7 mm) { outline = circle(d: 3.2 mm, center: [-33.605 mm, 16.485 mm]) }
-  level_hole = cut(level_plan)
-  frame turn_axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame horn = place(origin: [0, 0, -6.5 mm], z: [0, 0, 1], x: [1, 1, 0])
-  frame servo_a = place(origin: [-15.5 mm, -8 mm, 21 mm], z: [1, 0, 0], x: [0, -1, 0])
-  frame servo_b = place(origin: [20.4 mm, -8 mm, 21 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame shoulder = place(origin: [0, -8 mm, 21 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame level = place(origin: [0, -33.605 mm, 16.485 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame anchor_pin = place(origin: [-14.6 mm, -33.605 mm, 16.485 mm], z: [-1, 0, 0], x: [0, -1, 0])
-  frame print_bed = place(disc.bottom, at: [0, 0])
+  sketch wall_m_plan on yz(13.6 mm) { outline = polygon([[-30 mm, 8 mm], [34 mm, 8 mm], [34 mm, 15 mm], [14 mm, 15 mm], [4 mm, axle_z], [-20 mm, axle_z], [-30 mm, 16 mm]]) + circle(r: 12 mm, center: [-8 mm, axle_z]) }
+  wall_m = extrude(wall_m_plan, 5 mm)
+  // Buttresses at both ends of each servo wall, and a tie across the front and back
+  sketch side_a on xz(-34 mm) { outline = polygon([[-43 mm, 8 mm], [-30 mm, 8 mm], [-30 mm, 45 mm], [-34 mm, 45 mm], [-43 mm, 18 mm]]) + polygon([[59 mm, 8 mm], [46 mm, 8 mm], [46 mm, 45 mm], [50 mm, 45 mm], [59 mm, 18 mm]]) }
+  back_ribs = extrude(side_a, 4 mm)
+  sketch side_b on xz(26.2 mm) { outline = polygon([[-43 mm, 8 mm], [-30 mm, 8 mm], [-30 mm, 45 mm], [-34 mm, 45 mm], [-43 mm, 18 mm]]) + polygon([[59 mm, 8 mm], [46 mm, 8 mm], [46 mm, 45 mm], [50 mm, 45 mm], [59 mm, 18 mm]]) }
+  front_ribs = extrude(side_b, 3.8 mm)
+  sketch tie_plan on xy(8 mm) { outline = rect(78 mm, 4 mm, center: [8 mm, 32 mm]) + rect(78 mm, 3.8 mm, center: [8 mm, -28.1 mm]) }
+  ties = extrude(tie_plan, 8 mm)
+  // Underneath: room for the centring post and for the bearing ring's screw heads
+  sketch under_plan on xy(3 mm) { outline = circle(r: 11.2 mm) }
+  post_room = cut(under_plan, depth: 3 mm)
+  sketch groove_plan on xy(2 mm) { outline = circle(r: 22.5 mm) - circle(r: 15.5 mm) }
+  groove = cut(groove_plan, depth: 2 mm)
+  // Thrust ball bearing sits in here, under the middle bolt's head
+  sketch thrust_plan on xy(10.6 mm) { outline = circle(d: 17 mm) }
+  thrust_room = cut(thrust_plan, depth: 4.6 mm)
+  sketch bolt_plan on xy(10.6 mm) { outline = circle(d: 6.6 mm) }
+  bolt_hole = cut(bolt_plan)
+  sketch axle_plan on yz(18.6 mm) { outline = circle(d: 5.1 mm, center: [-8 mm, axle_z]) }
+  axle_hole = cut(axle_plan, depth: 5 mm)
+  sketch ear_plan on yz(-29 mm) { outline = repeat(circle(d: 3.4 mm), at: grid(center: [2.05 mm, axle_z], count: [2, 2], step: [49.5 mm, 10 mm])) }
+  ears_a = cut(ear_plan, depth: 4.2 mm)
+  sketch ear_plan_b on yz(49.2 mm) { outline = repeat(circle(d: 3.4 mm), at: grid(center: [2.05 mm, axle_z], count: [2, 2], step: [49.5 mm, 10 mm])) }
+  ears_b = cut(ear_plan_b, depth: 4.2 mm)
+  frame turn_axis = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_a = place(origin: [-26 mm, -8 mm, 30 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame servo_b = place(origin: [42 mm, -8 mm, 30 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame shoulder = place(origin: [0 mm, -8 mm, 30 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame level = place(origin: [0 mm, 11.917 mm, 46.712 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame anchor_pin = place(origin: [-23.7 mm, 11.917 mm, 46.712 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  frame axle = place(origin: [8 mm, -8 mm, 30 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame thrust = place(origin: [0 mm, 0 mm, 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(gear_disc.bottom, at: [0, 0])
 }

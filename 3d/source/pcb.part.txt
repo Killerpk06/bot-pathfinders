@@ -1,12 +1,13 @@
 partdown 3
-part "Carrier PCB" {
+part "PCB v5.2" {
   bought
-  designation "Race bot carrier PCB 60 x 90 mm"
-  mass 21 g
-  color "#1f7a4d"
-  sketch plan on xy(35 mm) { outline = rect(60 mm, 90 mm, center: [21.5 mm, 0], corner: 2 mm) }
+  designation "Race bot PCB v5.2, 78 x 52.5 mm, 2 oz copper"
+  mass 24 g
+  color "#1c3a5e"
+  // Origin in the middle of the board's underside. The USB and XT60 edge faces the nose, toward -Y.
+  let spots = mirrored([[35 mm, 22.25 mm]], across: both)
+  sketch plan on xy { outline = rect(78 mm, 52.5 mm, corner: 2 mm) }
   board = extrude(plan, 1.6 mm)
-  screws = hole(board.top, at: [[-4.5 mm, -41 mm], [47.5 mm, -41 mm], [-4.5 mm, 41 mm], [47.5 mm, 41 mm]], d: 3.2 mm)
-  pads = hole(board.top, at: row(from: [-4.1 mm, -25.6 mm], to: [-4.1 mm, -4.6 mm], count: 4), d: 2.8 mm)
-  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(board.top, at: spots, d: 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

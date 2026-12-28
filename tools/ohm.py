@@ -33,10 +33,12 @@ def solve(net,a,z,I,layers=(0,31)):
         U=np.full((H,Wd),np.nan); U[m]=V[idx[i][m]]
         gx=np.abs(np.diff(U,axis=1))/RS/.25; gy=np.abs(np.diff(U,axis=0))/RS/.25
         yy,xx=np.mgrid[0:H,0:Wd]; far=(np.hypot(xx*q/S-a[0],yy*q/S-a[1])>3.4)&(np.hypot(xx*q/S-z[0],yy*q/S-z[1])>3.4)
-        j=np.hypot(np.nan_to_num(gx[:-1]),np.nan_to_num(gy[:,:-1])); J=max(J,np.percentile(j[far[:-1,:-1]&m[:-1,:-1]],99.5))
-    print(f'{net:8s} {a}->{z} {I} A: {dv*1000:5.1f} mV  {dv*I:.2f} W  peak {J:.1f} A/mm (= {I/J:.1f} mm of even copper)')
+        j=np.hypot(np.nan_to_num(gx[:-1]),np.nan_to_num(gy[:,:-1])); sel=j[far[:-1,:-1]&m[:-1,:-1]]; J=max(J,np.percentile(sel,99.5) if sel.size>20 else 0)
+    print(f'{net:8s} {a}->{z} {I} A: {dv*1000:5.1f} mV  {dv*I:.2f} W  peak {J:.1f} A/mm (= {I/max(J,1e-6):.1f} mm of even copper)')
 if __name__=='__main__':
-    solve('BAT_IN',(47.8,10.2),(55.9,11.7),15); solve('+BATT',(48.9,19),(55.6,26.4),15); solve('+BATT',(48.9,19),(55.6,40.4),15)
-    solve('GND',(40.6,10.2),(55.6,19.4),15); solve('GND',(40.6,10.2),(55.6,33.4),15)
-    for m,x in (('MR',35.6),('ML',46.6)): solve(m+'+',(x,60.2),(x,73),15); solve(m+'-',(x+5.08,60.2),(x+5.08,73),15)
-    solve('+BATT',(48.9,19),(28.6,82.6),6); solve('GND',(40.6,10.2),(34.6,82.6),6); solve('VSERVO',(40.6,82.6),(12,84.5),8)
+    C=[('MR+',66.5,12.8,1),('MR-',66.5,24.2,1),('ML+',11.5,23.4,-1),('ML-',11.5,34.8,-1)]
+    solve('BAT_IN',(18.8,8.8),(15.0,13.9),15)
+    for nn_,x,y,s in C: solve('+BATT',(22.0,13.9),(x-7.65*s,y+3.81*s),15)
+    for nn_,x,y,s in C: solve('GND',(11.6,8.8),(x-7.65*s,y-3.81*s),15)
+    for nn_,x,y,s in C: solve(nn_,(x+2.6*s,y),(x+8.75*s,y+2.6),15)
+    solve('+BATT',(22.0,13.9),(56.0,45.3),6); solve('GND',(11.6,8.8),(56.0,49.7),6); solve('VSERVO',(60.6,45.3),(71.14,34.9),8)

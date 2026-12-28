@@ -1,18 +1,33 @@
 partdown 3
-part "Upper arm" {
-  made by print(walls: 5, infill: 60)
+part "Upper arm, box section" {
+  made by print(walls: 5, infill: 30)
   material "PETG"
   or made by print(process: "SLS"), material "PA12"
   color "#ff6b4a"
   // Drawn in the arm's own plane: x forward, y up, z across the car
-  sketch plan on xy(3 mm) {
-    beam = polygon([[0, -13 mm], [30 mm, -6.5 mm], [82 mm, -6 mm], [82 mm, 6 mm], [30 mm, 6.5 mm], [0, 13 mm]])
-    outline = beam + circle(r: 13 mm) + circle(r: 7.5 mm, center: [82 mm, 0]) - circle(d: 6 mm) - spin(circle(d: 2.9 mm, center: [7 mm, 0]), count: 4) - circle(d: 3.2 mm, center: [82 mm, 0])
+  sketch plan on xy(-13 mm) {
+    outline = polygon([[0, -14 mm], [85 mm, -11.5 mm], [85 mm, 11.5 mm], [0, 14 mm]]) + circle(r: 14 mm) + circle(r: 11.5 mm, center: [85 mm, 0])
   }
-  beam = extrude(plan, 6 mm)
-  frame hub = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame elbow = place(origin: [82.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame horn = place(origin: [0.000 mm, 0.000 mm, 15.500 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame pin = place(origin: [82.000 mm, 0.000 mm, -3.400 mm], z: [0, 0, 1], x: [1, 0, 0])
+  beam = extrude(plan, 26 mm)
+  soft = chamfer(edges(beam.top, beam.sides) + edges(beam.bottom, beam.sides), 1.2 mm)
+  // Round boss carries the shoulder servo's horn
+  sketch boss_plan on xy(12 mm) { outline = circle(r: 13 mm) }
+  boss = extrude(boss_plan, 7.5 mm)
+  // 625 ball bearings: one at the shoulder on the side away from the servo, two at the elbow
+  sketch seat_a on xy(-8 mm) { outline = circle(d: 16.1 mm) + circle(d: 16.1 mm, center: [85 mm, 0]) }
+  seats_a = cut(seat_a, depth: 5 mm)
+  sketch seat_b on xy(13 mm) { outline = circle(d: 16.1 mm, center: [85 mm, 0]) }
+  seats_b = cut(seat_b, depth: 5 mm)
+  sketch bore on xy(20 mm) { outline = circle(d: 9.6 mm) + circle(d: 8 mm, center: [85 mm, 0]) }
+  bores = cut(bore)
+  sketch screws on xy(19.5 mm) { outline = spin(circle(d: 2.7 mm, center: [7 mm, 0]), count: 4) }
+  horn_screws = cut(screws, depth: 12 mm)
+  frame hub = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame elbow = place(origin: [85 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn = place(origin: [0 mm, 0 mm, 26 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame pin = place(origin: [85 mm, 0 mm, -18 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_a = place(origin: [0 mm, 0 mm, -13 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_b = place(origin: [85 mm, 0 mm, -13 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing_c = place(origin: [85 mm, 0 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(beam.bottom, at: [0, 0])
 }

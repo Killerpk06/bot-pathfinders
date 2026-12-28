@@ -1,17 +1,28 @@
 partdown 3
-part "Elbow crank" {
+part "Elbow crank, forked" {
   made by print(walls: 5, infill: 60)
   material "PETG"
   or made by print(process: "SLS"), material "PA12"
   color "#3b434d"
   // Drawn in the arm's own plane: x forward, y up, z across the car
-  sketch plan on xy(-13.9 mm) {
-    outline = circle(r: 13 mm) + slot(from: [0, 0], to: [-25 mm, 0], width: 10 mm) - circle(d: 6 mm) - spin(circle(d: 2.9 mm, center: [0, 7 mm]), count: 4) - circle(d: 3.2 mm, center: [-25 mm, 0])
-  }
-  plate = extrude(plan, 4.9 mm)
-  frame hub = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame tip = place(origin: [-25.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame horn = place(origin: [0.000 mm, 0.000 mm, -20.400 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame pin = place(origin: [-25.000 mm, 0.000 mm, -13.900 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(plate.bottom, at: [0, 0])
+  sketch cheek_plan on xy(-35.5 mm) { outline = circle(r: 13 mm) + slot(from: [0, 0], to: [-30 mm, 0], width: 14 mm) }
+  cheek_a = extrude(cheek_plan, 4 mm)
+  sketch cheek_plan_b on xy(-24.2 mm) { outline = circle(r: 13 mm) + slot(from: [0, 0], to: [-30 mm, 0], width: 14 mm) }
+  cheek_b = extrude(cheek_plan_b, 5 mm)
+  sketch hub_plan on xy(-32 mm) { outline = circle(r: 9 mm) }
+  hub_core = extrude(hub_plan, 8 mm)
+  sketch web_plan on xy(-35.5 mm) { outline = polygon([[-33 mm, -10 mm], [-8 mm, -12.5 mm], [-4 mm, -8 mm], [-12 mm, -7.2 mm], [-33 mm, -7.2 mm]]) + polygon([[-33 mm, -7.2 mm], [-12 mm, -7.2 mm], [-12 mm, -6.8 mm], [-33 mm, -6.8 mm]]) }
+  web = extrude(web_plan, 16.3 mm)
+  sketch seat_plan on xy(-19.2 mm) { outline = circle(d: 16.1 mm) }
+  bearing_seat = cut(seat_plan, depth: 5 mm)
+  sketch bore_plan on xy(-19.2 mm) { outline = circle(d: 9.6 mm) + circle(d: 4.2 mm, center: [-30 mm, 0]) }
+  bores = cut(bore_plan)
+  sketch screw_plan on xy(-24.2 mm) { outline = spin(circle(d: 2.7 mm, center: [7 mm, 0]), count: 4) }
+  horn_screws = cut(screw_plan)
+  frame hub = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [-30 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn = place(origin: [0 mm, 0 mm, -42 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [-30 mm, 0 mm, -35.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bearing = place(origin: [0 mm, 0 mm, -24.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cheek_a.bottom, at: [0, 0])
 }

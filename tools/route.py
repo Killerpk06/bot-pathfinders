@@ -34,4 +34,25 @@ def via(x,y,n,d=.8,h=.4):
 import extra
 for x,y,n in extra.V: via(x,y,n)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.BuildConnectivity(); pcbnew.SaveBoard(F,b)
+def islands():
+    """drop a GND via into every F.Cu GND patch that has no link to the ground on the back"""
+    added=0; g=b.FindNet('GND').GetNetCode()
+    fz=[z for z in b.Zones() if z.GetZoneName()=='GND_TOP'][0].GetFilledPolysList(pcbnew.F_Cu); bz=[z for z in b.Zones() if z.GetZoneName()=='GND_BOTTOM'][0].GetFilledPolysList(pcbnew.B_Cu)
+    big=max(range(bz.OutlineCount()),key=lambda i:abs(bz.Outline(i).Area()))
+    import math
+    links=[p.GetPosition() for f in b.GetFootprints() for p in f.Pads() if p.GetNetCode()==g and p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH]+[v.GetPosition() for v in b.GetTracks() if v.GetClass()=='PCB_VIA' and v.GetNetCode()==g]
+    for i in range(fz.OutlineCount()):
+        o=fz.Outline(i); bb=o.BBox(); inside=lambda x,y,r: all(o.PointInside(VECTOR2I(int(x+r*math.cos(a)),int(y+r*math.sin(a)))) and bz.Contains(VECTOR2I(int(x+r*math.cos(a)),int(y+r*math.sin(a))),big) for a in [k*math.pi/6 for k in range(12)])
+        near=lambda p: any(o.PointInside(VECTOR2I(p.x+dx,p.y+dy)) for dx in (-1200000,0,1200000) for dy in (-1200000,0,1200000))
+        if any(o.PointInside(VECTOR2I(int(p.x+R_*math.cos(a)),int(p.y+R_*math.sin(a)))) for p in links for R_ in (0,850000,1300000) for a in [k*math.pi/4 for k in range(8)] if o.BBox().GetWidth()>1e6) or abs(o.Area())<2e11: continue
+        smd=[p for f in b.GetFootprints() for p in f.Pads() if p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD and p.IsOnLayer(pcbnew.F_Cu)]
+        best=None; st=FromMM(.05)
+        for x in range(bb.GetLeft(),bb.GetRight(),st):
+            for y in range(bb.GetTop(),bb.GetBottom(),st):
+                if inside(x,y,FromMM(.27)) and not any(p.GetBoundingBox().Contains(VECTOR2I(x,y)) for p in smd): best=(x,y); break
+            if best: break
+        print('patch',i,round(o.Area()/1e12,2),'mm2 via',best and (round(best[0]/1e6-100,2),round(best[1]/1e6-60,2)))
+        if best: via(best[0]/1e6-100,best[1]/1e6-60,'GND',.5,.3); added+=1
+    return added
+if islands(): pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.BuildConnectivity(); pcbnew.SaveBoard(F,b)
 print('unrouted',b.GetConnectivity().GetUnconnectedCount(False))

@@ -4,9 +4,9 @@ part "XT60 connector" {
   designation "XT60PW-M"
   mass 5 g
   color "#f2c230"
-  sketch plan on xy(36.6 mm) { outline = rect(15.6 mm, 14.2 mm, center: [7.3 mm, -43.9 mm]) }
+  sketch plan on xy(1.6 mm) { outline = rect(15.6 mm, 18.2 mm, center: [23.8 mm, -24.75 mm]) }
   housing = extrude(plan, 8.1 mm)
-  sketch socket_plan on housing.front { outline = rect(13 mm, 6 mm, center: [7.3 mm, 40.65 mm], corner: 1.5 mm) - circle(d: 4.4 mm, center: [3.7 mm, 40.65 mm]) - circle(d: 4.4 mm, center: [10.9 mm, 40.65 mm]) }
+  sketch socket_plan on housing.front { outline = rect(13 mm, 6 mm, center: [23.8 mm, 5.65 mm], corner: 1.5 mm) - circle(d: 4.4 mm, center: [20.2 mm, 5.65 mm]) - circle(d: 4.4 mm, center: [27.4 mm, 5.65 mm]) }
   socket = cut(socket_plan, depth: 11 mm)
-  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

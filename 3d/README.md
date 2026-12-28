@@ -1,6 +1,6 @@
 # Pathfinders race bot: top cover that is also the arm base
 
-One PETG print closes the bot and carries the centred arm. It is screwed straight to the steel plate. PCB v5.2 sits inside. This is a separate design. The main design has not been changed.
+One PETG print closes the bot and carries the centred arm. It is screwed straight to the steel plate. PCB v5.2 sits inside.
 
 Nothing here has been built. All results are from simulation. Have someone qualified check it before you run it.
 
@@ -31,7 +31,7 @@ Filament: about 516 g PETG and 42 g TPU, plus supports. The three `print_all` fi
 
 - 5 x M4 x 12 low-head screws and M4 nuts, 1 x 2.5 x 10 self-tapping screw
 - 4 x M3 x 30 mm standoffs with screws and washers
-- 4 x MG995 servos (turn, shoulder, elbow, gripper). The arm's bolts and bearings are the same as in the earlier centre-arm option
+- 4 x MG995 servos (turn, shoulder, elbow, gripper). Arm hardware: 6 x 625ZZ bearings, 1 x F6-14M thrust bearing, M5 bolts (shoulder, elbow, wrist), M4 bolts (links), M6 x 20 (middle)
 
 ## Fit
 

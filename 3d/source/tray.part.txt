@@ -3,88 +3,45 @@ part "TPU tray" {
   made by print(walls: 4, infill: 30)
   material "TPU"
   or made by print(process: "SLS"), material "TPU"
-  color "#ff6b4a"
+  color "#c5ec3f"
   param floor_t = 2.4 mm in 2..4 mm "Floor thickness"
-  param bay_l = 110 mm in 95..111 mm "Battery bay length"
-  param cube_w = 53 mm in 48..53 mm "BTS block width"
   param mast_y = 102 mm in 100..110 mm "Antenna bar position"
   let z0 = 2 mm
   let zf = z0 + floor_t
-  let cx = -10 mm - cube_w
+  let spots = [[-15 mm, -42 mm], [55 mm, -42 mm], [-15 mm, 2.5 mm], [55 mm, 2.5 mm]]
 
-  // Floor with tabs under the cover's edge, and a tongue out to the antenna. Windows save weight.
+  // Floor reaches the cover's side walls and closes the gap beside the steel plate. A tongue runs out to the antenna.
   sketch floor_plan on xy(z0) {
-    main = rect(41 mm - cx + 1.2 mm, 85 mm, center: [(41 mm + cx - 1.2 mm) / 2, 5 mm], corner: 2 mm)
-    bay = rect(41 mm, bay_l + 4 mm, center: [18.9 mm, 0], corner: 2 mm)
-    arms = rect(132.6 mm, 17 mm, center: [0, 24 mm], corner: 2 mm) + rect(132.6 mm, 17 mm, center: [0, -24 mm], corner: 2 mm)
-    rx = rect(16.2 mm, 28 mm, center: [48.5 mm, 14 mm], corner: 1 mm)
-    // Pads round the PCB standoffs
-    pads = repeat(rect(16 mm, 13 mm, corner: 3 mm), at: [[46 mm, 41 mm], [46 mm, -41 mm], [-4.5 mm, -41 mm], [-4.5 mm, 41 mm]])
-    tongue = rect(14 mm, 60 mm, center: [0, mast_y - 27 mm])
-    w_batt = repeat(rect(26 mm, 16 mm, corner: 3 mm), at: [[18.9 mm, 21 mm], [18.9 mm, -21 mm], [18.9 mm, 42 mm], [18.9 mm, -42 mm]])
-    w_bts = rect(38 mm, 11.5 mm, center: [-35.7 mm, 18.75 mm], corner: 3 mm) + rect(38 mm, 13 mm, center: [-35.7 mm, -19.5 mm], corner: 3 mm)
-    outline = main + bay + arms + rx + pads + tongue - w_batt - w_bts
+    main = rect(128 mm, 94 mm, corner: 3 mm)
+    bay = rect(41 mm, 114 mm, center: [8 mm, -3 mm], corner: 2 mm)
+    tongue = rect(14 mm, 62 mm, center: [0, mast_y - 28 mm])
+    windows = repeat(rect(26 mm, 17 mm, corner: 3 mm), at: [[8 mm, -46 mm], [8 mm, -24 mm], [8 mm, -3 mm], [8 mm, 41.5 mm], [-40.5 mm, -10 mm], [-40.5 mm, -36 mm], [40 mm, -10 mm], [38 mm, -32 mm]])
+    // Room for the cover's side feet
+    feet = repeat(rect(17.6 mm, 22 mm), at: [[-44.6 mm, -48 mm], [44.6 mm, 48 mm], [-44.6 mm, 48 mm]]) + rect(14 mm, 14 mm, center: [58.6 mm, -53.2 mm])
+    outline = main - feet + bay + tongue - windows
   }
   floor = extrude(floor_plan, floor_t)
-
   // Clearance for the metal spacers, so the screws clamp metal and not TPU
-  spacer_holes = hole(floor.top, at: [[-4.5 mm, -41 mm], [47.5 mm, -41 mm], [-4.5 mm, 41 mm], [47.5 mm, 41 mm]], d: 6.4 mm)
+  spacer_holes = hole(floor.top, at: spots, d: 6.4 mm)
 
-  // Battery walls, open where the strap and wires pass
+  // Walls round the battery and the servo supply, open where straps, wires and standoffs pass
   sketch bay_plan on xy(zf) {
-    inner = rect(1.6 mm, 23 mm, center: [0.1 mm, 23 mm]) + rect(1.6 mm, bay_l / 2 - 46.5 mm, center: [0.1 mm, bay_l / 4 + 24.25 mm])
-    outer = rect(1.6 mm, 23 mm, center: [37.7 mm, 23 mm]) + rect(1.6 mm, bay_l / 2 - 46.5 mm, center: [37.7 mm, bay_l / 4 + 24.25 mm])
-    ends = rect(8 mm, 1.8 mm, center: [4 mm, bay_l / 2 + 0.9 mm]) + rect(8 mm, 1.8 mm, center: [33.8 mm, bay_l / 2 + 0.9 mm])
-    half = inner + outer + ends
-    outline = half + mirror(half, across: x)
+    long = rect(1.6 mm, 26 mm, center: [0, -22 mm]) + rect(1.6 mm, 12 mm, center: [0, 41 mm])
+    ends = repeat(rect(9 mm, 1.8 mm), at: [[-5 mm, -57.1 mm], [21 mm, -57.1 mm], [-5 mm, 51.1 mm], [21 mm, 51.1 mm]])
+    battery = move(long, by: [-10.5 mm, 0]) + move(long, by: [26.5 mm, 0]) + ends
+    supply = repeat(rect(12 mm, 1.6 mm), at: [[-54 mm, -26.5 mm], [-27 mm, -26.5 mm], [-54 mm, 36.5 mm], [-27 mm, 36.5 mm]]) + rect(1.4 mm, 24 mm, center: [-61.9 mm, -10 mm]) + rect(1.4 mm, 16 mm, center: [-19.1 mm, -16 mm])
+    outline = battery + supply
   }
-  bay_walls = extrude(bay_plan, 11 mm)
-
-  // BTS cradle: inner rail and outer wall
-  sketch cradle_plan on xy(zf) {
-    rail = rect(1.8 mm, 8 mm, center: [-9.1 mm, 15.5 mm])
-    wall = rect(1.2 mm, 21 mm, center: [cx - 0.6 mm, 22 mm])
-    half = rail + wall
-    outline = half + mirror(half, across: x)
-  }
-  cradle = extrude(cradle_plan, 12 mm)
-
-  // Front stop: two pads press on the bare board corners, just above the corner screws
-  sketch stop_plan on yz(-18 mm) {
-    outline = polygon([[-34.4 mm, zf], [-25.85 mm, zf], [-25.85 mm, 10 mm], [-21.85 mm, 14 mm], [-21.85 mm, 20 mm], [-34.4 mm, 20 mm]])
-  }
-  stop_in = extrude(stop_plan, 8 mm, both: true)
-  sketch stop_plan_out on yz(-58 mm) {
-    outline = polygon([[-34.4 mm, zf], [-25.85 mm, zf], [-25.85 mm, 10 mm], [-21.85 mm, 14 mm], [-21.85 mm, 20 mm], [-34.4 mm, 20 mm]])
-  }
-  stop_out = extrude(stop_plan_out, 8 mm, both: true)
-
-  // Thin wall between the metal fins and the edge of the PCB
-  sketch guard_plan on xy(zf) {
-    guard = rect(0.9 mm, 19.7 mm, center: [-9.55 mm, 21.2 mm])
-    outline = guard + mirror(guard, across: x)
-  }
-  fin_guard = extrude(guard_plan, 36 mm)
-
-  // Three peg rows, and turning the stop end for end, move its face in 3 mm steps
-  peg_holes = hole(floor.top, at: [[cx + 9 mm, 28.5 mm], [cx + 9 mm, 34.5 mm], [cx + 9 mm, 40.5 mm], [-17 mm, 28.5 mm], [-17 mm, 34.5 mm], [-17 mm, 40.5 mm]], d: 3.9 mm)
+  bay_walls = extrude(bay_plan, 10 mm)
 
   // Strap slots beside both loads, and a groove so straps lie flush under the floor
-  sketch slot_plan on xy(zf) {
-    battery_in = rect(2.6 mm, 21 mm, center: [-1 mm, 0])
-    battery_out = rect(2.6 mm, 21 mm, center: [38.3 mm, 0])
-    bts_in = rect(3 mm, 21 mm, center: [-8.6 mm, 0])
-    bts_out = rect(4 mm, 21 mm, center: [cx - 2 mm, 0])
-    outline = battery_in + battery_out + bts_in + bts_out
-  }
+  sketch slot_plan on xy(zf) { outline = repeat(rect(2.8 mm, 21 mm), at: [[-10.9 mm, 22 mm], [26.9 mm, 22 mm], [-62.4 mm, 22 mm], [-18.6 mm, 22 mm]]) }
   strap_slots = cut(slot_plan, depth: 10 mm)
-  sketch groove_plan on xy(z0 + 1.2 mm) { outline = rect(39.6 mm - cx + 2 mm, 21 mm, center: [(39.6 mm + cx - 2 mm) / 2, 0]) }
+  sketch groove_plan on xy(z0 + 1.2 mm) { outline = rect(91.8 mm, 21 mm, center: [-17.8 mm, 22 mm]) }
   strap_groove = cut(groove_plan, depth: 5 mm)
 
   // Receiver pocket
-  sketch rx_plan on xy(zf) {
-    outline = rect(16.2 mm, 23.2 mm, center: [48.5 mm, 13.5 mm], corner: 1 mm) - rect(13 mm, 20 mm, center: [48.5 mm, 13.5 mm]) - rect(7 mm, 30 mm, center: [48.5 mm, 13.5 mm])
-  }
+  sketch rx_plan on xy(zf) { outline = rect(16.2 mm, 23.2 mm, center: [42 mm, 26 mm], corner: 1 mm) - rect(13 mm, 20 mm, center: [42 mm, 26 mm]) - rect(7 mm, 30 mm, center: [42 mm, 26 mm]) }
   rx_walls = extrude(rx_plan, 7 mm)
 
   // Raised edges stiffen the tongue and keep the antenna lead in
@@ -93,8 +50,7 @@ part "TPU tray" {
     outline = edge + mirror(edge, across: y)
   }
   tongue_ribs = extrude(rib_plan, 3.2 mm)
-
-  // Antenna bar at axle height, so it stays off the ground either way up
+  // Antenna bar at axle height, behind the rear wall
   sketch mast_plan on xz(3 mm - mast_y) {
     outline = polygon([[-7 mm, z0], [7 mm, z0], [7 mm, 7 mm], [22 mm, 18 mm], [22 mm, 25.5 mm], [-22 mm, 25.5 mm], [-22 mm, 18 mm], [-7 mm, 7 mm]])
   }

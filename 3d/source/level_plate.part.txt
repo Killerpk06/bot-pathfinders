@@ -6,19 +6,18 @@ part "Level plate" {
   color "#3b434d"
   // Drawn in the arm's own plane: x forward, y up, z across the car
   // Stays level at every arm position, so the gripper does too
-  let low = [25.605 mm, -4.515 mm]
-  let high = [13.000 mm, 22.517 mm]
-  sketch plan on xy(9.4 mm) {
-    outline = slot(from: [0, 0], to: low, width: 10 mm) + slot(from: [0, 0], to: high, width: 10 mm) + slot(from: low, to: high, width: 7 mm) + circle(r: 4.5 mm, center: low) + circle(r: 4.5 mm, center: high) - repeat(circle(d: 3.2 mm), at: [[0, 0], low, high])
+  let low = [-19.917 mm, 16.712 mm]
+  let high = [13.0 mm, 22.517 mm]
+  sketch plan on xy(18.5 mm) {
+    outline = slot(from: [0, 0], to: low, width: 13 mm) + slot(from: [0, 0], to: high, width: 13 mm) + slot(from: low, to: high, width: 11 mm) + polygon([[0, 0], high, low]) - circle(d: 5.2 mm) - repeat(circle(d: 4.2 mm), at: [low, high])
   }
-  plate = extrude(plan, 4.8 mm)
-  // why: the screw head must sit flush, as the upper link sweeps past it
-  sketch sink_plan on xy(11.4 mm) { outline = circle(d: 6.4 mm, center: low) }
-  sunk_head = cut(sink_plan, depth: 2 mm)
-  frame elbow = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame low_pin = place(origin: [25.605 mm, -4.515 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame high_pin = place(origin: [13.000 mm, 22.517 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame pin_low = place(origin: [25.605 mm, -4.515 mm, 11.400 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame pin_high = place(origin: [13.000 mm, 22.517 mm, 4.100 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(plate.bottom, at: [0, 0])
+  plate = extrude(plan, 4.7 mm)
+  sketch sink_plan on xy(20.8 mm) { outline = circle(d: 8 mm, center: low) }
+  sunk_head = cut(sink_plan, depth: 2.3 mm)
+  frame elbow = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame low_pin = place(origin: [-19.917 mm, 16.712 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame high_pin = place(origin: [13 mm, 22.517 mm, 0 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_low = place(origin: [-19.917 mm, 16.712 mm, 20.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_high = place(origin: [13 mm, 22.517 mm, 13.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
 }
