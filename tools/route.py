@@ -41,6 +41,7 @@ def islands():
     big=max(range(bz.OutlineCount()),key=lambda i:abs(bz.Outline(i).Area()))
     import math
     links=[p.GetPosition() for f in b.GetFootprints() for p in f.Pads() if p.GetNetCode()==g and p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH]+[v.GetPosition() for v in b.GetTracks() if v.GetClass()=='PCB_VIA' and v.GetNetCode()==g]
+    links=[p for p in links if bz.Contains(p,big) or any(bz.Contains(VECTOR2I(int(p.x+R_*math.cos(q)),int(p.y+R_*math.sin(q))),big) for R_ in (700000,1300000,2300000) for q in [k*math.pi/4 for k in range(8)])]
     for i in range(fz.OutlineCount()):
         o=fz.Outline(i); bb=o.BBox(); inside=lambda x,y,r: all(o.PointInside(VECTOR2I(int(x+r*math.cos(a)),int(y+r*math.sin(a)))) and bz.Contains(VECTOR2I(int(x+r*math.cos(a)),int(y+r*math.sin(a))),big) for a in [k*math.pi/6 for k in range(12)])
         near=lambda p: any(o.PointInside(VECTOR2I(p.x+dx,p.y+dy)) for dx in (-1200000,0,1200000) for dy in (-1200000,0,1200000))

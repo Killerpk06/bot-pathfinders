@@ -1,37 +1,37 @@
 partdown 3
 part "Chips, capacitors and connectors" {
   bought
-  designation "See the PCB v5.2 parts list"
+  designation "See the PCB v5.3 parts list"
   mass 24 g
   color "#30343a"
-  // Places come from the v5.2 board file, turned half a turn so the plugs face the nose
+  // Places come from the v5.3 board file, turned half a turn so the plugs face the nose
   let px = formula(x, is: 39 mm - x)
   let py = formula(y, is: y - 26.25 mm)
   // Four BTS7960 chips
   sketch chip_plan on xy(1.6 mm) { outline = repeat(rect(9.6 mm, 10 mm), at: [[px(66.9 mm), py(12.8 mm)], [px(66.9 mm), py(24.2 mm)], [px(11.1 mm), py(23.4 mm)], [px(11.1 mm), py(34.8 mm)]]) }
   chips = extrude(chip_plan, 4.4 mm)
-  sketch cap_plan on xy(1.6 mm) { outline = circle(d: 10 mm, center: [px(59.6 mm), py(38 mm)]) + circle(d: 8 mm, center: [px(67 mm), py(47.2 mm)]) }
+  sketch cap_plan on xy(1.6 mm) { outline = circle(d: 10 mm, center: [px(19.6 mm), py(46.3 mm)]) + circle(d: 8 mm, center: [px(33.75 mm), py(55.8 mm)]) }
   caps = extrude(cap_plan, 16 mm)
   color caps "#2f62b5"
   color caps.top "#c4c8cc"
   sketch strip_plan on xy(1.6 mm) { outline = rect(2.5 mm, 38.1 mm, center: [px(26.3 mm), py(27.78 mm)]) + rect(2.5 mm, 38.1 mm, center: [px(51.7 mm), py(27.78 mm)]) }
   esp_sockets = extrude(strip_plan, 8.5 mm)
-  sketch reg_plan on xy(1.6 mm) { outline = rect(17 mm, 22 mm, center: [px(39 mm), py(20.4 mm)]) }
+  sketch reg_plan on xy(1.6 mm) { outline = rect(17 mm, 22 mm, center: [px(62.1 mm), py(44.6 mm)]) }
   regulator = extrude(reg_plan, 1.2 mm)
   color regulator "#2358a6"
-  sketch coil_plan on regulator.top { outline = rect(6.6 mm, 6.6 mm, center: [px(39 mm), py(18 mm)], corner: 1 mm) }
+  sketch coil_plan on regulator.top { outline = rect(6.6 mm, 6.6 mm, center: [px(62.1 mm), py(47 mm)], corner: 1 mm) }
   coil = extrude(coil_plan, 2.6 mm)
   sketch buffer_plan on xy(1.6 mm) { outline = rect(7.5 mm, 12.8 mm, center: [px(39 mm), py(41 mm)]) }
   buffer_chip = extrude(buffer_plan, 2.6 mm)
-  sketch head_plan on xy(1.6 mm) { outline = repeat(rect(7.6 mm, 2.5 mm), at: row(from: [px(71.14 mm), py(31.6 mm)], to: [px(71.14 mm), py(41.5 mm)], count: 4)) }
+  sketch head_plan on xy(1.6 mm) { outline = repeat(rect(2.5 mm, 7.6 mm), at: row(from: [px(40.6 mm), py(55.74 mm)], to: [px(50.5 mm), py(55.74 mm)], count: 4)) }
   servo_headers = extrude(head_plan, 2.5 mm)
-  sketch pin_plan on xy(4.1 mm) { outline = repeat(rect(0.6 mm, 0.6 mm), at: grid(center: [px(71.14 mm), py(36.55 mm)], count: [3, 4], step: [2.54 mm, 3.3 mm])) }
+  sketch pin_plan on xy(4.1 mm) { outline = repeat(rect(0.6 mm, 0.6 mm), at: grid(center: [px(45.55 mm), py(55.74 mm)], count: [4, 3], step: [3.3 mm, 2.54 mm])) }
   servo_pins = extrude(pin_plan, 6 mm)
   color servo_pins "#e0b84a"
-  sketch jst_plan on xy(1.6 mm) { outline = rect(12.4 mm, 5.8 mm, center: [px(13.75 mm), py(49.1 mm)]) }
+  sketch jst_plan on xy(1.6 mm) { outline = rect(5.8 mm, 12.4 mm, center: [px(10.1 mm), py(47.35 mm)]) }
   radio_plug = extrude(jst_plan, 9.8 mm)
   color radio_plug "#f1efe6"
-  sketch led_plan on xy(1.6 mm) { outline = circle(d: 5 mm, center: [px(7.05 mm), py(43.3 mm)]) }
+  sketch led_plan on xy(1.6 mm) { outline = circle(d: 5 mm, center: [px(74.6 mm), py(40.45 mm)]) }
   led = extrude(led_plan, 7 mm)
   color led "#f4f6f8"
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

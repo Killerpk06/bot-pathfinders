@@ -14,7 +14,7 @@ Nothing here has been built or driven yet. Have someone qualified check it befor
 - Unplug the battery when the bot is not in use. The switch alone leaves the XT60 side live.
 
 ## Board order
-Upload `pcb/racebot_v5_2_gerbers.zip`: 2 layers, 1.6 mm, **2 oz copper**, 78 x 52.5 mm.
+Upload `pcb/racebot_v5_3_gerbers.zip`: 2 layers, 1.6 mm, **2 oz copper**, 78 x 60 mm.
 
 ## Soldering order
 1. BTS7960B chips, with hot air. The left pair is turned round: match pin 1 to the small triangle.
@@ -42,13 +42,13 @@ There are no heatsinks. Rough estimates in still air:
 
 | Current per side | Chips get hotter by |
 |---|---|
-| 5 A | about 42 °C |
-| 7.5 A | about 85 °C |
-| 10 A | about 146 °C, too hot to hold |
+| 5 A | about 40 °C |
+| 7.5 A | about 81 °C |
+| 10 A | about 136 °C, too hot to hold |
 
 If the wheels stop turning, let go of the throttle within a second or two. A chip that shuts off hot starts again after you disarm, let it cool and arm.
 
 ## First power-up
 1. Without the ESP32: plug in the battery through a 1 A fuse and switch on. Check XT60 polarity, then 5.0 V between 5V and G on the ELRS plug.
-2. Power off, plug in the ESP32 and load `code/racebot_v5_2`.
+2. Power off, plug in the ESP32 and load `code/racebot_v5_3`.
 3. For racing, set `ARM_FITTED` to `false` before loading. Wheels off the ground, arm servos unplugged. Test the arm switch and both directions, and check that the motors stop when the radio is turned off.

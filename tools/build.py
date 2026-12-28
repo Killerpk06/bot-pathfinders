@@ -1,9 +1,9 @@
-"""Racebot carrier board, 78 x 52.5 mm, BTS7960 chips on board, 2 layers. Regenerates racebot_carrier.kicad_pcb."""
+"""Racebot carrier board, 78 x 60 mm, BTS7960 chips on board, 2 layers. Regenerates racebot_carrier.kicad_pcb."""
 import pcbnew, sys
 from pcbnew import VECTOR2I, FromMM, F_Cu, B_Cu
 FP = '/usr/share/kicad/footprints/'
 OX, OY = 100, 60          # board origin on the sheet
-W, H = 78, 52.5
+W, H = 78, 60
 b = pcbnew.BOARD()
 P = lambda x, y: VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 nets = {}
@@ -103,49 +103,39 @@ for k, (out, X, Y, s) in enumerate(CH, 1):
     via(*at(-5.85,1.27), f'SR{k}', .6, .3); via(*at(-5.85,2.54), f'IS{k}', .6, .3); [via(*at(dx,-3.65), 'GND', .6, .3) for dx in (-5.8,-6.7,-7.6,-8.5,-9.4)]
     trk(out, F_Cu, .8, at(-6.4,0), at(-3.0,0))
     for vx in (-7.75,-6.75,-5.75):
-        for vy in ((5.45,6.45) if k in (1,4) else (4.95,5.85)): via(*at(vx,vy), 'GND')
+        for vy in {1:(5.45,6.45),2:(4.95,),3:(4.95,5.85),4:(5.45,6.45)}[k]: via(*at(vx,vy), 'GND')
     for vx in (-1.25,1.15,3.65,5.65):
         for vy in (-4.2,-1.4,1.4,4.2): via(*at(vx,vy), out, .6, .3)
-for q in [(58.0,7.3),(59.5,7.3),(61.0,7.3),(58.8,33.8),(60.4,33.8),(62.0,33.8),(63.6,33.8),(59.8,39.1),(64.0,38.4),(18.6,46.0),(20.6,46.0),(22.6,46.0),(9.0,13.0),(9.0,15.0),(39,51.3),(30,51.3),(48,51.3)]: via(*q, 'GND')
-for x in (63.2,64.4,65.6): via(x, 43.12, 'GND', .6, .3)
+for q in [(58.0,7.3),(59.5,7.3),(61.0,7.3),(9.0,13.0),(9.0,15.0),(39,50.6),(5.5,56.5),(8.5,56.5),(62,45),(62,49),(75,57)]: via(*q, 'GND')
 # gate signals: under the ESP32, out between its pins on the back, then up the lane beside each tab
-trk('IN2', B_Cu, .25, (50.28,34.13),(53.0,34.13),(54.93,32.2),(62.05,32.2),(62.65,31.6),(62.65,21.66))
-trk('IN1', B_Cu, .25, (50.28,36.67),(53.0,36.67),(56.87,32.8),(62.7,32.8),(63.3,32.2),(63.3,10.91),(62.65,10.26))
-trk('BTS_INH', B_Cu, .25, (50.28,31.59),(61.25,31.59),(61.85,30.99),(61.85,11.53))
+trk('IN2', B_Cu, .25, (50.28,31.59),(52.9,31.59),(53.39,31.1),(62.1,31.1),(62.65,30.55),(62.65,21.66))
+trk('IN1', B_Cu, .25, (50.28,34.13),(53.0,34.13),(55.33,31.8),(62.7,31.8),(63.3,31.2),(63.3,10.91),(62.65,10.26))
+trk('BTS_INH', B_Cu, .25, (50.28,29.05),(52.9,29.05),(54.25,30.4),(61.4,30.4),(61.85,29.95),(61.85,11.53))
 trk('BTS_INH', B_Cu, .25, (27.72,39.21),(16.75,39.21),(16.15,38.61),(16.15,24.67))
 trk('IN4', B_Cu, .25, (27.72,41.75),(15.95,41.75),(15.35,41.15),(15.35,37.34))
 trk('IN3', B_Cu, .25, (27.72,44.29),(15.3,44.29),(14.7,43.69),(14.7,26.59),(15.35,25.94))
-for n, x, y in [('IN2',50.28,34.13),('IN1',50.28,36.67),('BTS_INH',50.28,31.59),('BTS_INH',27.72,39.21),('IN4',27.72,41.75),('IN3',27.72,44.29)]: via(x, y, n, .6, .3)
-for n, x, y in [('IN2',49.1,34.13),('IN1',49.1,36.67),('BTS_INH',28.9,39.21),('IN4',28.9,41.75),('IN3',28.9,44.29)]: trk(n, F_Cu, .3, (x,y), (50.28 if x > 39 else 27.72, y))
-for ref, val, x, y, r, a, z in [('R4','10k IN',48.1,36.67,0,'BUF1','IN1'),('R5','10k IN',48.1,34.13,0,'BUF2','IN2'),('R6','10k IN',29.9,44.29,180,'BUF3','IN3'),('R7','10k IN',29.9,41.75,180,'BUF4','IN4'),('R8','1k INH',29.9,39.21,180,'BUF_EN','BTS_INH'),
-    ('R23','30k pull down',48.1,39.2,180,'GND','BTS_EN'),('R19','30k pull down',48.1,41.7,180,'GND','L_LPWM'),('R20','30k pull down',48.1,44.2,180,'GND','L_RPWM'),('R22','30k pull down',29.9,36.6,0,'GND','R_LPWM'),('R21','30k pull down',29.9,46.8,0,'GND','R_RPWM')]:
+for n, x, y in [('IN2',50.28,31.59),('IN1',50.28,34.13),('BTS_INH',50.28,29.05),('BTS_INH',27.72,39.21),('IN4',27.72,41.75),('IN3',27.72,44.29)]: via(x, y, n, .6, .3)
+for n, x, y in [('IN2',49.1,31.59),('IN1',49.1,34.13),('BTS_INH',28.9,39.21),('IN4',28.9,41.75),('IN3',28.9,44.29)]: trk(n, F_Cu, .3, (x,y), (50.28 if x > 39 else 27.72, y))
+for ref, val, x, y, r, a, z in [('R4','10k IN',48.1,34.13,0,'BUF1','IN1'),('R5','10k IN',48.1,31.59,0,'BUF2','IN2'),('R6','10k IN',29.9,44.29,180,'BUF3','IN3'),('R7','10k IN',29.9,41.75,180,'BUF4','IN4'),('R8','1k INH',29.9,39.21,180,'BUF_EN','BTS_INH'),
+    ('R23','30k pull down',48.1,36.7,180,'GND','BTS_EN'),('R19','30k pull down',48.1,39.2,180,'GND','L_LPWM'),('R20','30k pull down',48.1,41.7,180,'GND','L_RPWM'),('R22','30k pull down',29.9,36.6,0,'GND','R_LPWM'),('R21','30k pull down',29.9,46.8,0,'GND','R_RPWM')]:
     lib(*R8, ref, val, x, y, r, {'1':a,'2':z})
-trk('LED_R', F_Cu, .3, (26.3,30.32),(22.4,34.22),(22.4,38.9),(19.7,41.6),(16.0,41.6))
-trk('LED_G', F_Cu, .3, (26.3,32.86),(23.0,36.16),(23.0,40.0),(19.6,43.4),(16.0,43.4))
-trk('LED_B', F_Cu, .3, (26.3,35.4),(24.9,35.4),(23.6,36.7),(23.6,41.1),(19.5,45.2),(16.0,45.2))
-trk('+5V', B_Cu, .5, (10.0,48.6),(11.7,50.3),(36.0,50.3),(38.0,48.3)); via(38.0, 48.3, '+5V'); trk('+5V', F_Cu, .5, (38.0,48.3),(38.0,33.44),(37.56,33.0))
-trk('ELRS_RX', F_Cu, .3, (26.3,25.24),(27.72,26.66),(27.72,36.3),(27.35,36.67),(25.1,36.67),(24.2,37.57),(24.2,46.9),(22.5,48.6),(17.5,48.6))
-trk('ELRS_TX', B_Cu, .3, (26.3,22.7),(28.3,24.7),(28.3,33.3),(27.47,34.13),(25.3,34.13),(24.6,34.83),(24.6,37.8),(24.9,38.1)); via(24.9, 38.1, 'ELRS_TX', .6, .3)
-trk('ELRS_TX', F_Cu, .3, (24.9,38.1),(24.9,49.5),(24.2,50.2),(16.6,50.2),(15.0,48.6))
-# servo signals
-trk('SERVO4', B_Cu, .25, (50.4,39.21),(53.0,39.21),(53.79,40.0),(63.9,40.0),(66.2,37.7),(66.2,34.0),(68.6,31.6))
-trk('SERVO3', B_Cu, .25, (49.6,41.75),(52.8,41.75),(53.75,40.8),(65.45,40.8),(66.75,39.5),(66.75,36.75),(68.6,34.9))
-trk('SERVO2', B_Cu, .25, (26.3,43.02),(48.3,43.02),(49.57,44.29),(52.4,44.29),(53.0,43.69),(53.0,42.2),(53.6,41.6),(66.23,41.6),(67.35,40.48),(67.35,39.45),(68.6,38.2))
-trk('SERVO1', B_Cu, .25, (26.3,45.56),(48.3,45.56),(49.57,46.83),(52.9,46.83),(53.5,46.23),(53.5,43.0),(54.1,42.4),(67.7,42.4),(68.6,41.5))
-lib('Capacitor_THT', 'CP_Radial_D10.0mm_P5.00mm', 'C1', '470uF 25V battery bulk', 57.1, 38.0, 0, {'1':'+BATT','2':'GND'})
+lib('Capacitor_THT', 'CP_Radial_D10.0mm_P5.00mm', 'C1', '470uF 25V battery bulk', 22.1, 46.3, 180, {'1':'+BATT','2':'GND'})
 
-# ---- MP1584 module under the ESP32 ----
-MX, MY = 30.5, 9.4     # 17 wide, 22 tall
-custom('U2', 'MP1584EN module set to 5V', [(1, MX+14.8, MY+2.0, 3.4, 3.4, 1.2, '+BATT', 'r'), (2, MX+2.2, MY+2.0, 3.4, 3.4, 1.2, 'GND', 'o'),
-    (3, MX+14.8, MY+20.0, 3.4, 3.4, 1.2, '+5V', 'r'), (4, MX+2.2, MY+20.0, 3.4, 3.4, 1.2, 'GND', 'o')])
+# ---- MP1584 module beside the ESP32, lying flat. Input at the bottom, 5 V output at the top ----
+MX, MY = 53.6, 33.6     # 17 wide, 22 tall
+U2P = [(1, MX+2.2, MY+20.0, '+BATT'), (2, MX+14.8, MY+20.0, 'GND'), (3, MX+2.2, MY+2.0, '+5V'), (4, MX+14.8, MY+2.0, 'GND')]
+custom('U2', 'MP1584EN module set to 5V', [(n, x, y, 3.4, 3.4, 1.2, m, 'r' if m != 'GND' else 'o') for n, x, y, m in U2P])
 u2 = [f for f in b.GetFootprints() if f.GetReference() == 'U2'][0]
-for num, s_, y, n in [(1,1,MY+2.0,'+BATT'),(2,-1,MY+2.0,'GND'),(3,1,MY+20.0,'+5V'),(4,-1,MY+20.0,'GND')]:   # top side tongues, 2.3 mm past the module edge
-    x0, x1 = (MX+14.8, MX+19.3) if s_ == 1 else (MX-2.3, MX+2.2)
+for num, x, y, n in U2P:   # top side tongues, 2.3 mm past the module edge
+    y0, y1 = (y, MY+24.3) if y > MY+10 else (MY-2.3, y)
     p = pcbnew.PAD(u2); p.SetNumber(str(num)); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_RECT)
-    p.SetLayerSet(pcbnew.LSET(pcbnew.F_Cu).AddLayer(pcbnew.F_Mask)); p.SetSize(VECTOR2I(FromMM(x1-x0), FromMM(3.4)))
-    p.SetPosition(P((x0+x1)/2, y)); p.SetPos0(P((x0+x1)/2, y) - u2.GetPosition()); p.SetNet(net(n)); u2.Add(p)
-trk('+BATT', F_Cu, 1.5, (MX+14.8,MY+2.0),(MX+14.8,7.0))
-lib(*C12, 'C3', '10uF 25V X7R', 36.0, 33.0, 0, {'1':'GND','2':'+5V'}); lib(*C08, 'C4', '100nF 50V X7R', 29.9, 33.0, 0, {'1':'GND','2':'+5V'})
+    p.SetLayerSet(pcbnew.LSET(pcbnew.F_Cu).AddLayer(pcbnew.F_Mask)); p.SetSize(VECTOR2I(FromMM(3.4), FromMM(y1-y0)))
+    p.SetPosition(P(x, (y0+y1)/2)); p.SetPos0(P(x, (y0+y1)/2) - u2.GetPosition()); p.SetNet(net(n)); u2.Add(p)
+trk('+5V', B_Cu, .4, (55.8,35.6),(54.73,36.67),(50.4,36.67),(49.2,35.47),(49.2,14.6)); via(49.2, 14.6, '+5V')
+trk('+5V', F_Cu, .6, (49.2,14.6),(48.06,13.46),(48.06,12.6),(50.66,10.0),(51.7,10.0))
+trk('L_LPWM', F_Cu, .3, (51.7,25.24),(48.0,25.24)); via(48.0, 25.24, 'L_LPWM', .6, .3); trk('L_LPWM', B_Cu, .3, (48.0,25.24),(48.0,39.55),(47.1,40.45)); via(47.1, 40.45, 'L_LPWM', .6, .3); trk('L_LPWM', F_Cu, .3, (47.1,40.45),(47.1,39.2))
+trk('L_RPWM', F_Cu, .3, (51.7,27.78),(46.2,27.78)); via(46.2, 27.78, 'L_RPWM', .6, .3); trk('L_RPWM', B_Cu, .3, (46.2,27.78),(46.2,42.05),(47.1,42.95)); via(47.1, 42.95, 'L_RPWM', .6, .3); trk('L_RPWM', F_Cu, .3, (47.1,42.95),(47.1,41.7))
+lib(*C12, 'C3', '10uF 25V X7R', 46.5, 12.6, 0, {'1':'GND','2':'+5V'}); lib(*C08, 'C4', '100nF 50V X7R', 41.0, 12.6, 0, {'1':'GND','2':'+5V'})
 # ---- 74HC244 buffer as on the IBT-2 module, on 3.3 V. Pads fit both the 5.3 mm and the 7.5 mm wide 20-pin body ----
 UX, UY = 39.0, 41.0
 f = lib('Package_SO', 'SOIC-20W_7.5x12.8mm_P1.27mm', 'U3', '74HC244', UX, UY, 0, {'1':'GND','19':'GND','10':'GND','20':'+3V3',
@@ -153,35 +143,36 @@ f = lib('Package_SO', 'SOIC-20W_7.5x12.8mm_P1.27mm', 'U3', '74HC244', UX, UY, 0,
 for p in f.Pads():
     sx = -1 if int(p.GetNumber()) < 11 else 1
     p.SetSize(VECTOR2I(FromMM(2.8), FromMM(.6))); p.SetPos0(VECTOR2I(FromMM(sx*4.3), p.GetPos0().y)); p.SetPosition(VECTOR2I(FromMM(OX+UX+sx*4.3), p.GetPosition().y))
+trk('GND', F_Cu, .4, (34.7,35.285),(34.7,33.7)); via(34.7, 33.7, 'GND', .6, .3); via(39.0, 27.5, 'GND', .6, .3); via(33.0, 15.0, 'GND', .6, .3); via(31.8, 27.3, 'GND', .6, .3)
 trk('GND', F_Cu, .3, (35.6,41.635),(36.6,41.635),(36.6,46.715),(35.6,46.715)); trk('GND', F_Cu, .3, (35.6,44.175),(36.6,44.175))
 trk('GND', F_Cu, .4, (42.4,36.555),(41.4,36.555),(40.96,36.115),(40.96,33.0),(40.96,31.4)); via(40.96, 31.4, 'GND', .6, .3)
 lib(*C08, 'C5', '100nF 50V X7R', 42.0, 33.0, 0, {'1':'GND','2':'+3V3'})
 
 # ---- ELRS, LED, servos, servo buck ----
-lib('Connector_JST', 'JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical', 'J5', 'ELRS JST-XH 4P', 10.0, 48.6, 0, {'1':'+5V','2':'GND','3':'ELRS_TX','4':'ELRS_RX'})
-custom('D1', 'RGB LED 5mm common cathode', [(k+1, 3.6+2.3*k, 43.3, 1.6, 2.2, 0.95, n, 'r' if k == 0 else 'l') for k, n in enumerate(['K_R','GND','K_G','K_B'])])
-for ref, val, y, a, c in [('R1','220',41.6,'LED_R','K_R'),('R2','100',43.4,'LED_G','K_G'),('R3','100',45.2,'LED_B','K_B')]:
-    lib(*R8, ref, val, 15.0, y, 0, {'1':c,'2':a})
-BU = [(1,56.0,45.3,'+BATT','r'),(2,56.0,49.7,'GND','o'),(3,60.6,45.3,'VSERVO','r'),(4,60.6,49.7,'GND','o')]
+lib('Connector_JST', 'JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical', 'J5', 'ELRS JST-XH 4P', 9.6, 51.1, 90, {'1':'+5V','2':'GND','3':'ELRS_TX','4':'ELRS_RX'})
+custom('D1', 'RGB LED 5mm common cathode', [(k+1, 74.6, 37.0+2.3*k, 2.2, 1.6, 0.95, n, 'r' if k == 0 else 'l') for k, n in enumerate(['K_R','GND','K_G','K_B'])])
+for ref, val, y, a, c in [('R1','220',34.6,'LED_R','K_R'),('R2','100',32.8,'LED_G','K_G'),('R3','100',31.0,'LED_B','K_B')]:
+    lib(*R8, ref, val, 74.6, y, 0, {'2':c,'1':a})
+BU = [(1,17.8,56.6,'+BATT','r'),(2,13.2,56.6,'GND','o'),(3,27.0,56.6,'VSERVO','r'),(4,22.4,56.6,'GND','o')]
 custom('J9', 'SERVO BUCK (on arm)', [(n, x, y, 3.9, 3.9, 2.2, m, sh) for n, x, y, m, sh in BU])
-custom('J10', 'SERVOS 1-4', [(3*c+w+1, 68.6+2.54*w, 41.5-3.3*c, 1.75, 1.75, 1.05, n, 'o') for c in range(4) for w, n in enumerate([f'SERVO{c+1}', 'VSERVO', 'GND'])])
-lib('Capacitor_THT', 'CP_Radial_D8.0mm_P3.50mm', 'C2', '1000uF 10V servo rail', 65.25, 47.2, 0, {'1':'VSERVO','2':'GND'})
+custom('J10', 'SERVOS 1-4', [(3*c+w+1, 40.6+3.3*c, 53.2+2.54*w, 1.75, 1.75, 1.05, n, 'o') for c in range(4) for w, n in enumerate([f'SERVO{c+1}', 'VSERVO', 'GND'])])
+lib('Capacitor_THT', 'CP_Radial_D8.0mm_P3.50mm', 'C2', '1000uF 10V servo rail', 32.0, 55.8, 0, {'1':'VSERVO','2':'GND'})
 
 # ---- silkscreen ----
-text('USB THIS EDGE', 39, 2.0, .9); text('ESP32 on headers', 39, 48.6, .85); text('ANTENNA', 39, 50.0, .8); text('74HC244', 39, 41, .9, rot=90)
+text('USB THIS EDGE', 39, 2.0, .9); text('ESP32 on headers', 39, 20.0, 1.1); text('ANTENNA', 39, 49.8, .8); text('74HC244', 39, 41, .9, rot=90)
 box(MX, MY, MX+17, MY+22); text('MP1584', MX+8.5, MY+9.5, 1.2); text('set to 5V', MX+8.5, MY+11.6, 1.0)
-text('IN+', MX+11.4, MY+2.0, .8); text('IN-', MX+5.5, MY+2.0, .8); text('5V', MX+11.9, MY+20.0, .8); text('GND', MX+5.6, MY+20.0, .8)
+text('IN+', MX+5.6, MY+20.0, .8); text('IN-', MX+11.4, MY+20.0, .8); text('5V', MX+5.4, MY+2.0, .8); text('GND', MX+11.2, MY+2.0, .8)
 for (o, X, Y, s_), t in zip(CH, ['R+','R-','L+','L-']): text(t, X+s_*8.75, Y, .7)
 text('SWITCH', 13.6, 17.0, .8)
-[text(t, 20.7, 47.3+1.25*k, .8, just=-1) for k, t in enumerate(('1 5V','2 G','3 TX','4 RX'))]
-text('BAT+', 55.1, 42.6, .8)
-text('SERVO+', 64.7, 42.5, .8); text('-', 58.3, 49.7, 1.0)
-for c in range(4): text(f'S{c+1}', 75.9, 41.5-3.3*c, .8)
-for w, t in enumerate(['S','+','-']): text(t, 68.6+2.54*w, 42.95, .7)
-for k, t in enumerate(['R','-','G','B']): text(t, 3.6+2.3*k, 41.4, .8)
-text('racebot v5.2', 39, 7.9, 1.0, pcbnew.B_SilkS); text('XT60  3S ONLY', 15.2, 5.6, .8, pcbnew.B_SilkS)
+for k, t in enumerate(('5V','G','TX','RX')): text(t, 13.75, 51.1-2.5*k, .7, rot=90)
+for x, t in ((13.2,'BUCK -'),(17.8,'BAT+'),(22.4,'BUCK -'),(27.0,'SERVO+')): text(t, x, 54.2 if t != 'SERVO+' else 54.0, .6)
+for c in range(4): text(f'S{c+1}', 40.6+3.3*c, 51.45, .7)
+for w, t in enumerate(['S','+','-']): text(t, 53.0, 53.2+2.54*w, .8)
+for k, t in enumerate(['R','-','G','B']): text(t, 72.6, 37.0+2.3*k, .8)
+text('SERVOS', 58.6, 58.8, .8) if False else None
+text('racebot v5.3', 39, 7.9, 1.0, pcbnew.B_SilkS); text('XT60  3S ONLY', 15.2, 5.6, .8, pcbnew.B_SilkS)
 for (o, X, Y, s_), t in zip(CH, ['RIGHT +','RIGHT -','LEFT +','LEFT -']): text(t, X+s_*1.6, Y, 1.0, pcbnew.B_SilkS)
-text('ARM BUCK', 58.3, 42.2, .8, pcbnew.B_SilkS)
+text('ARM BUCK', 20.1, 53.6, .8, pcbnew.B_SilkS)
 for f in b.GetFootprints():
     r = f.GetReference()
     for p in f.Pads():
@@ -201,20 +192,21 @@ def keep(layer, x1, y1, x2, y2):
     for x, y in [(x1,y1),(x2,y1),(x2,y2),(x1,y2)]: o.Append(FromMM(OX+x), FromMM(OY+y))
     b.Add(z)
 if '--dsn' in sys.argv:   # routing fences only: keep signals off the battery and ground paths
-    keep(F_Cu, 19.4, .5, 56.4, 8.8); keep(F_Cu, 21.6, 8.8, 25.3, 31.6); keep(F_Cu, 52.7, 8.8, 56.4, 47.4); keep(F_Cu, 58.2, 43.2, 72.5, 49.0); keep(F_Cu, 69.7, 30.5, 72.5, 45.0)
+    keep(F_Cu, 19.4, .5, 56.4, 8.8); keep(F_Cu, 21.6, 8.8, 25.4, 54.4); keep(F_Cu, 15.7, 51.3, 25.4, 54.4); keep(F_Cu, 52.7, 8.8, 56.4, 31.0); keep(F_Cu, 52.7, 31.0, 53.95, 55.4)
+    keep(F_Cu, 29.0, 57.4, 77.5, 59.9); keep(B_Cu, 38.5, 59.3, 77.5, 59.9)
     keep(F_Cu, 56.4, 7.0, 77.5, 30.2); keep(F_Cu, .5, 17.6, 21.6, 40.4); keep(B_Cu, 63.6, 7.0, 77.5, 30.0); keep(B_Cu, .5, 17.6, 14.4, 40.4)
-    keep(B_Cu, 7.5, .5, 62.0, 8.8); keep(B_Cu, 16.6, 9.0, 25.3, 38.7); keep(B_Cu, 52.7, 8.8, 61.4, 31.1); keep(B_Cu, 53.9, 42.8, 72.0, 52.4); keep(B_Cu, 57.4, 33.2, 65.8, 39.6)
+    keep(B_Cu, 7.5, .5, 62.0, 8.8); keep(B_Cu, 16.6, 9.0, 25.3, 38.7); keep(B_Cu, 52.7, 8.8, 61.4, 28.6); keep(F_Cu, 25.0, 54.5, 51.6, 57.0); keep(B_Cu, 11.0, 54.4, 38.0, 59.5)
 E = .5
 R4 = lambda x1,y1,x2,y2: [(x1,y1),(x2,y1),(x2,y2),(x1,y2)]
 zone('BAT_IN', F_Cu, [(14.2,5.2),(21.1,5.2),(21.1,11.2),(19.2,11.2),(19.2,16.4),(12.6,16.4),(12.6,11.4),(14.2,11.4)], 7, True, 'BAT_IN')
 fr = lambda y: [(56.3,y+3.35),(61.4,y+3.35),(61.4,y+4.3),(56.3,y+4.3)]
 fl = lambda y: [(21.7,y-3.35),(16.6,y-3.35),(16.6,y-4.3),(21.7,y-4.3)]
-zone('+BATT', F_Cu, [(21.4,E+.1),(56.3,E+.1)]+fr(12.8)+fr(24.2)+[(56.3,35.0),(58.35,35.0),(58.35,47.4),(52.8,47.4),(52.8,8.7),(25.2,8.7),(25.2,31.45)]+fl(34.8)+fl(23.4)+[(21.7,16.4),(19.5,16.4),(19.5,11.5),(21.4,11.5)], 5, True, 'BATT_BUS')
+zone('+BATT', F_Cu, [(21.4,E+.1),(56.3,E+.1)]+fr(12.8)+fr(24.2)+[(56.3,30.8),(53.85,30.8),(53.85,51.9),(57.5,51.9),(57.5,57.9),(52.8,57.9),(52.8,8.7),(25.2,8.7),(25.2,54.35),(19.75,54.35),(19.75,58.55),(15.85,58.55),(15.85,51.5),(21.7,51.5),(21.7,31.45)]+fl(34.8)+fl(23.4)+[(21.7,16.4),(19.5,16.4),(19.5,11.5),(21.4,11.5)], 5, True, 'BATT_BUS')
 for (out, X, Y, s_) in CH:
     q = lambda pts: [(X+s_*dx if abs(dx) < 90 else (W-E if s_ == 1 else E), Y+s_*dy) for dx, dy in pts]
     zone(out, F_Cu, q([(-5.35,-.45),(-3.45,-.45),(-3.45,-5.55),(99,-5.55),(99,5.55),(-3.45,5.55),(-3.45,.45),(-5.35,.45)]), 6, True, out)
     zone(out, B_Cu, q([(-1.85,-5.55),(99,-5.55),(99,5.55),(-1.85,5.55)]), 6, True, out+'_B')
-zone('VSERVO', F_Cu, [(58.6,43.3),(62.6,43.3),(62.6,43.75),(69.8,43.75),(69.8,30.6),(72.45,30.6),(72.45,44.9),(70.2,46.4),(67.2,46.4),(67.2,49.0),(63.2,49.0),(62.6,47.4),(58.6,47.4)], 6, True, 'VSERVO')
+zone('VSERVO', F_Cu, [(25.05,54.65),(29.2,54.65),(29.2,52.0),(38.6,52.0),(38.6,54.45),(51.6,54.45),(51.6,56.95),(38.6,56.95),(38.6,59.4),(29.2,59.4),(29.2,58.55),(25.05,58.55)], 6, True, 'VSERVO')
 zone('GND', B_Cu, R4(E,E,W-E,H-E), 0, False, 'GND_BOTTOM'); zone('GND', F_Cu, R4(E,E,W-E,H-E), 0, False, 'GND_TOP')
 b.BuildConnectivity()
 pcbnew.SaveBoard('racebot_carrier.kicad_pcb', b)

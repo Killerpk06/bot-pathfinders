@@ -1,8 +1,8 @@
-# Racing version (PCB v5.2)
+# Racing version (PCB v5.3)
 
 ![Racing version, cover and clips lifted off](images/lift.jpg)
 
-The gripper version's chassis with a light clip-on race cover. It carries PCB v5.2, the ESP32, the battery and the buck converter. The old board and the BTS modules are gone. It is a design on screen: nothing here has been built or tested in real life.
+The gripper version's chassis with a light clip-on race cover. It carries PCB v5.3, the ESP32, the battery and the buck converter. The old board and the BTS modules are gone. It is a design on screen: nothing here has been built or tested in real life.
 
 ## How the cover locks
 
@@ -20,7 +20,7 @@ This replaces the first design's four TPU hooks, which held only by their bend a
 | [`3d/cad`](3d/cad) | Whole robot, cover and posts as STEP, and `plate_holes.dxf`, the same plate as the gripper version |
 | [`3d/source`](3d/source) | Editable part files |
 
-Code: set `ARM_FITTED` to `false` in [`racebot_v5_2.ino`](../code/racebot_v5_2/racebot_v5_2.ino).
+Code: set `ARM_FITTED` to `false` in [`racebot_v5_3.ino`](../code/racebot_v5_3/racebot_v5_3.ino).
 
 ## Plate holes (mm from the plate's centre, front is -Y)
 

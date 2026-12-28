@@ -1,4 +1,4 @@
-// ===== Pathfinders race bot + gripper arm: ELRS (CRSF), BTS7960 chips and 74HC244 on the board, 4x MG995, PCB v5.2 (also fits v5.0 and v5.1) =====
+// ===== Pathfinders race bot + gripper arm: ELRS (CRSF), BTS7960 chips and 74HC244 on the board, 4x MG995, PCB v5.3 (also fits v5.0 to v5.2) =====
 // Libraries: AlfredoCRSF, ESP32Servo
 //
 // CH4 arm switch   : off = everything stopped (within 0.5 s when the arm is fitted)

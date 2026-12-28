@@ -1,5 +1,5 @@
 partdown 3
-assembly "Pathfinders race bot, racing version v5.2" {
+assembly "Pathfinders race bot, racing version v5.3" {
   use plate = part("plate.part")
   use motor_fl = part("motor.part")
   use clamp_fl = part("clamp.part")

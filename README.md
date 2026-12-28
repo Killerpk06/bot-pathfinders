@@ -4,7 +4,7 @@
 <img src="https://img.shields.io/badge/ESP32-DevKit_V1-0a0c10?style=for-the-badge&labelColor=c8f53c">
 <img src="https://img.shields.io/badge/ELRS-2.4_GHz-0a0c10?style=for-the-badge&labelColor=c8f53c">
 <img src="https://img.shields.io/badge/DRIVE-4x_Johnson_600_rpm-0a0c10?style=for-the-badge&labelColor=c8f53c">
-<img src="https://img.shields.io/badge/PCB-v5.2_KiCad_7-0a0c10?style=for-the-badge&labelColor=c8f53c">
+<img src="https://img.shields.io/badge/PCB-v5.3_KiCad_7-0a0c10?style=for-the-badge&labelColor=c8f53c">
 <img src="https://img.shields.io/badge/BODY-3D_printed-0a0c10?style=for-the-badge&labelColor=c8f53c">
 </p>
 
@@ -45,10 +45,10 @@ Files, printing, limits and test results: [gripper notes](gripper/README.md)
 
 Board, battery, buck and receiver sit low between the motors. Wires are not in the model.
 
-## Main board, v5.2
+## Main board, v5.3
 ![Board, front and back](docs/images/pcb.jpg)
 
-78 x 52.5 mm, two layers, **2 oz copper**. Both versions use it.
+78 x 60 mm, two layers, **2 oz copper**. Both versions use it.
 
 | | |
 |---|---|
@@ -57,10 +57,10 @@ Board, battery, buck and receiver sit low between the motors. Wires are not in t
 | Drive | 4x BTS7960B soldered on, two per side, with one 74HC244 buffer |
 | Radio | ELRS receiver on a 4-pin JST-XH |
 | Arm | 4x 3-pin servo headers, pads for the servo buck |
-| Logic supply | MP1584 set to 5 V, flat under the ESP32 |
+| Logic supply | MP1584 set to 5 V, flat beside the ESP32 |
 | Status | RGB LED |
 
-Files: [Gerbers](pcb/racebot_v5_2_gerbers.zip) · [schematic](pcb/racebot_v5_2_schematic.pdf) · [parts list](pcb/parts_list.csv) · [KiCad project](pcb)
+Files: [Gerbers](pcb/racebot_v5_3_gerbers.zip) · [schematic](pcb/racebot_v5_3_schematic.pdf) · [parts list](pcb/parts_list.csv) · [KiCad project](pcb)
 
 ## Radio
 | Channel | Drive mode | Arm mode |
@@ -75,7 +75,7 @@ Files: [Gerbers](pcb/racebot_v5_2_gerbers.zip) · [schematic](pcb/racebot_v5_2_s
 
 LED: red = no radio, blue = disarmed, green = drive, purple = upside-down, yellow = arm.
 
-Flash [`code/racebot_v5_2`](code/racebot_v5_2/racebot_v5_2.ino) from the Arduino IDE with the **AlfredoCRSF** and **ESP32Servo** libraries.
+Flash [`code/racebot_v5_3`](code/racebot_v5_3/racebot_v5_3.ino) from the Arduino IDE with the **AlfredoCRSF** and **ESP32Servo** libraries.
 
 - **Racing:** set `ARM_FITTED` to `false`.
 - **Gripper:** the code still has the joint limits of an older arm. Leave the arm servos unplugged until this arm's limits are added.
