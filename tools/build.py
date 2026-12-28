@@ -159,7 +159,7 @@ custom('J10', 'SERVOS 1-4', [(3*c+w+1, 40.6+3.3*c, 53.2+2.54*w, 1.75, 1.75, 1.05
 lib('Capacitor_THT', 'CP_Radial_D8.0mm_P3.50mm', 'C2', '1000uF 10V servo rail', 32.0, 55.8, 0, {'1':'VSERVO','2':'GND'})
 
 # ---- silkscreen ----
-text('USB THIS EDGE', 39, 2.0, .9); text('ESP32 on headers', 39, 20.0, 1.1); text('ANTENNA', 39, 49.8, .8); text('74HC244', 39, 41, .9, rot=90)
+text('USB THIS EDGE', 39, 2.0, .9); text('ESP32 on headers', 36.2, 10.3, .9); text('ANTENNA', 39, 49.8, .8); text('74HC244', 39, 41, .9, rot=90)
 box(MX, MY, MX+17, MY+22); text('MP1584', MX+8.5, MY+9.5, 1.2); text('set to 5V', MX+8.5, MY+11.6, 1.0)
 text('IN+', MX+5.6, MY+20.0, .8); text('IN-', MX+11.4, MY+20.0, .8); text('5V', MX+5.4, MY+2.0, .8); text('GND', MX+11.2, MY+2.0, .8)
 for (o, X, Y, s_), t in zip(CH, ['R+','R-','L+','L-']): text(t, X+s_*8.75, Y, .7)
