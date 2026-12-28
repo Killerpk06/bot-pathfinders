@@ -1,0 +1,19 @@
+partdown 3
+part "Johnson motor" {
+  bought
+  designation "Johnson geared motor 12 V 600 RPM"
+  mass 180 g
+  color "#c9ccd0"
+  sketch can_plan on xy(-25 mm) { outline = circle(d: 28.5 mm) }
+  can = extrude(can_plan, 39.4 mm, down: true)
+  sketch box_plan on xy { outline = circle(d: 36.7 mm) }
+  gearbox = extrude(box_plan, 25 mm, down: true)
+  sketch boss_plan on xy { outline = circle(d: 12 mm) }
+  boss = extrude(boss_plan, 5 mm)
+  sketch shaft_plan on boss.end { outline = circle(d: 6 mm) }
+  shaft = extrude(shaft_plan, 36.1 mm)
+  sketch tag_plan on can.end { tags = rect(1 mm, 4 mm, center: [8 mm, 0]) + rect(1 mm, 4 mm, center: [-8 mm, 0]) }
+  tags = extrude(tag_plan, 2.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive = place(origin: [0, 0, 30.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

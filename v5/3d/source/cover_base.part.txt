@@ -1,0 +1,157 @@
+partdown 3
+part "Top cover and arm base" {
+  made by print(walls: 5, infill: 40, supports: true)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // One print: closed top cover and arm base. A post between the front motors and four side feet stand on the steel plate and are screwed on from below.
+  // why: the owner asked for the cover itself to carry the arm and clamp straight to the chassis
+  param top_z = 66 mm in 64..72 mm "Roof height"
+  param skin = 2 mm in 1.6..4 mm "Roof skin"
+  param wall = 1.6 mm in 1.2..3 mm "Side walls"
+  let low_z = top_z - 8 mm
+  let sy = 64 mm
+  let side_x = 67 mm
+  let chin_y = 89.6 mm
+  let brow_y = 74 mm
+  let bend_z = 36 mm
+
+  // Roof skin over the whole bot
+  sketch roof_plan on xy(top_z - skin) {
+    outline = rect(2 * side_x, 102 mm) + rect(174 mm, 50.4 mm, center: [0, 73.2 mm]) + rect(25 mm, 52 mm, center: [74.5 mm, -74 mm]) + rect(25 mm, 52 mm, center: [-74.5 mm, -74 mm]) + rect(125 mm, brow_y - 48 mm, center: [0, -(brow_y + 48 mm) / 2])
+  }
+  roof = extrude(roof_plan, skin)
+
+  // Ribs under the skin: a ring under the arm, a spine to the rear and a diagonal to each corner
+  sketch rib_plan on xy(low_z) {
+    ring = circle(r: 33 mm)
+    spine = rect(26 mm, 100 mm, center: [0, 2 mm]) + rect(34 mm, 50 mm, center: [0, 73 mm], corner: 3 mm)
+    diagonal = polygon([[10 mm, -20 mm], [20 mm, -10 mm], [66 mm, -39.5 mm], [66 mm, -52 mm], [60.5 mm, -52 mm]])
+    beams = rect(170 mm, 8 mm, center: [0, -48.4 mm]) + rect(170 mm, 8 mm, center: [0, 48.4 mm]) + rect(174 mm, 5 mm, center: [0, 96.5 mm]) + rect(124 mm, 3 mm, center: [0, -72 mm])
+    back_boss = rect(26 mm, 9 mm, center: [0, 97.5 mm], corner: 2 mm)
+    front_tie = rect(15 mm, 50 mm, center: [79.5 mm, -73 mm])
+    side_tie = rect(6 mm, 100 mm, center: [side_x - 3 mm, 0])
+    rear_tie = rect(3 mm, 50 mm, center: [85.5 mm, 73 mm])
+    half = diagonal + mirror(diagonal, across: x) + front_tie + side_tie + rear_tie
+    outline = ring + spine + beams + back_boss + half + mirror(half, across: y) - circle(d: 6.6 mm)
+  }
+  ribs = extrude(rib_plan, 8 mm)
+
+  // Side walls, close to the tray's edge
+  sketch side_plan on xy(5 mm) { outline = rect(wall, 100 mm, center: [side_x - wall / 2, 0]) + rect(wall, 100 mm, center: [wall / 2 - side_x, 0]) }
+  sides = extrude(side_plan, low_z - 3 mm)
+  // Nose: upright chin in front of the motors, then a slope that leaves room for the folded arm
+  sketch nose_plan on yz { outline = stroke([[-chin_y + wall / 2, 5 mm], [-chin_y + wall / 2, bend_z], [-brow_y + 1.2 mm, top_z - 1 mm]], width: wall) }
+  nose = extrude(nose_plan, 125 mm, both: true)
+  // why: the chin stops short of the gearboxes, which reach a little further forward than the motor cans
+  sketch chin_ends on xz { outline = rect(6 mm, 43 mm, center: [63.4 mm, 20.5 mm]) + rect(6 mm, 43 mm, center: [-63.4 mm, 20.5 mm]) }
+  chin_trim = cut(chin_ends)
+  // Closes the step between the nose and the front corners
+  sketch cheek_plan on yz(61 mm) { outline = polygon([[-73 mm, top_z - 1 mm], [-96 mm, top_z - 1 mm], [-96 mm, 43 mm], [-85.4 mm, 43 mm]]) }
+  cheek_1 = extrude(cheek_plan, 2 mm)
+  cheek_2 = mirror(cheek_1, across: yz)
+  // Rear wall, with a slot for the turning servo's ears and the antenna tongue
+  sketch tail_plan on xz(-95.8 mm) { outline = rect(126 mm, low_z - 3 mm, center: [0, (low_z + 7 mm) / 2]) - rect(19 mm, 12 mm, center: [0, 5 mm]) - rect(21 mm, 49 mm, center: [0, 29.8 mm]) }
+  tail = extrude(tail_plan, wall, down: true)
+  // Skirts above the wheel shafts
+  sketch skirt_plan on xy(44 mm) { outline = rect(2.4 mm, 50 mm, center: [85.8 mm, 73.6 mm]) + rect(2.4 mm, 50 mm, center: [-85.8 mm, 73.6 mm]) + rect(2.4 mm, 50 mm, center: [85.8 mm, -73.6 mm]) + rect(2.4 mm, 50 mm, center: [-85.8 mm, -73.6 mm]) }
+  skirts = extrude(skirt_plan, low_z - 42 mm)
+
+  // Panels between the motors carry the load down to feet on the steel plate
+  // why: every foot is clear of the gearboxes and the board seen from above, so the finished cover drops straight on
+  // why: the front right foot is narrow and takes a small screw instead of an M4 bolt, because the board and its XT60 socket fill that corner
+  let foot_x = 43 mm
+  let foot_y = 44.2 mm
+  sketch rear_legs on xz(0) {
+    one = polygon([[foot_x - 6.5 mm, 2 mm], [57 mm, 2 mm], [57 mm, 3.5 mm], [79 mm, 3.5 mm], [87 mm, 44 mm], [87 mm, low_z + 2 mm], [46 mm, low_z + 2 mm], [46 mm, low_z - 1 mm], [54 mm, low_z - 4 mm], [55 mm, 34 mm], [foot_x - 6.5 mm, 12 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  leg_2 = extrude(rear_legs, 4.4 mm, from: -52.4 mm)
+  sketch front_legs on xz(0) {
+    left = mirror(polygon([[foot_x - 6.5 mm, 2 mm], [57 mm, 2 mm], [57 mm, 3.5 mm], [79 mm, 3.5 mm], [87 mm, 44 mm], [87 mm, low_z + 2 mm], [46 mm, low_z + 2 mm], [46 mm, low_z - 1 mm], [54 mm, low_z - 4 mm], [55 mm, 34 mm], [foot_x - 6.5 mm, 12 mm]]), across: y)
+    right = polygon([[52.1 mm, 2 mm], [57 mm, 2 mm], [57 mm, 3.5 mm], [79 mm, 3.5 mm], [87 mm, 44 mm], [87 mm, low_z + 2 mm], [54 mm, low_z + 2 mm], [54 mm, low_z - 4 mm], [52.1 mm, 34 mm]])
+    outline = left + right
+  }
+  leg_1 = extrude(front_legs, 4.4 mm, from: 48 mm)
+  // Front post between the two front motors, open to the rear so its nuts can be pressed in
+  sketch post_plan on xy(2 mm) { outline = rect(27 mm, 4 mm, center: [0, -72 mm]) + rect(3.4 mm, 13.6 mm, center: [11.8 mm, -67.2 mm]) + rect(3.4 mm, 13.6 mm, center: [-11.8 mm, -67.2 mm]) }
+  post = extrude(post_plan, low_z)
+  sketch post_tie on xy(low_z) { outline = rect(27 mm, 28 mm, center: [0, -60 mm]) }
+  post_head = extrude(post_tie, 7 mm)
+  // A fin beside each nut turns the panel into an angle, so it can't sway fore and aft
+  sketch fin_plan on xy(2 mm) { outline = repeat(rect(4 mm, 16 mm), at: [[-50.4 mm, -46 mm], [50.4 mm, 46 mm], [-50.4 mm, 46 mm]]) }
+  fins = extrude(fin_plan, low_z)
+  // Corner shields in front of and behind the gearboxes, just outside the plate
+  sketch outer_legs on xz(0) {
+    one = polygon([[62 mm, 3.5 mm], [79 mm, 3.5 mm], [87 mm, 44 mm], [87 mm, low_z + 2 mm], [62 mm, low_z + 2 mm]])
+    outline = one + mirror(one, across: y)
+  }
+  leg_3 = extrude(outer_legs, 2.4 mm, from: 94 mm)
+  leg_4 = mirror(leg_3, across: xz)
+  // Feet, each with a pressed-in M4 nut
+  let bolts = [[-foot_x, -foot_y], [foot_x, foot_y], [-foot_x, foot_y], [5.2 mm, -65.2 mm], [-5.2 mm, -65.2 mm]]
+  sketch foot_plan on xy(2 mm) { outline = repeat(rect(16 mm, 14.4 mm, corner: 1 mm), at: [[-44.5 mm, -45.2 mm], [44.5 mm, 45.2 mm], [-44.5 mm, 45.2 mm]]) + rect(27 mm, 13.6 mm, center: [0, -67.2 mm]) + rect(8 mm, 6.8 mm, center: [56.1 mm, -50.2 mm]) }
+  feet = extrude(foot_plan, 9 mm)
+  bolt_holes = hole(feet.top, at: bolts, d: 4.4 mm)
+  sketch nut_plan on xy(11 mm) { outline = repeat(ngon(6, across: 7.1 mm), at: bolts) }
+  nut_pockets = cut(nut_plan, depth: 3.6 mm)
+  // Pilot for the small screw at the front right
+  sketch pilot_plan on xy(12 mm) { outline = circle(d: 2.1 mm, center: [54.6 mm, -50.2 mm]) }
+  pilot = cut(pilot_plan, depth: 11 mm)
+
+  // Turning servo hangs in the spine behind the arm, so its weight sits low and to the rear
+  sketch ear_boss on xy(54.3 mm) { outline = rect(26 mm, 6.6 mm, center: [0, 49.1 mm]) + rect(26 mm, 7 mm, center: [0, 98.5 mm]) }
+  ear_bosses = extrude(ear_boss, 6 mm)
+  sketch case_plan on xy(top_z + 1 mm) { outline = rect(20.5 mm, 41.5 mm, center: [0, sy + 10.05 mm]) }
+  case_room = cut(case_plan, depth: 14 mm)
+  sketch horn_plan on xy(top_z + 1 mm) { outline = circle(r: 13.2 mm, center: [0, sy]) }
+  horn_room = cut(horn_plan, depth: top_z - 60.8 mm)
+  sketch ear_plan on xy(64 mm) { outline = repeat(circle(d: 2.7 mm), at: grid(center: [0, sy + 10.05 mm], count: [2, 2], step: [10 mm, 49.5 mm])) }
+  ear_screws = cut(ear_plan, depth: 10 mm)
+
+  // Panel for the power switch, above the left rear motor
+  let swx = -49.5 mm
+  let swy = 73 mm
+  sketch switch_panel on xy(top_z - 2.6 mm) { outline = rect(28 mm, 40 mm, center: [swx, swy]) }
+  panel = extrude(switch_panel, 2.6 mm)
+  sketch switch_plan on xy(top_z + 1 mm) { outline = rect(22 mm, 28 mm, center: [swx, swy]) }
+  switch_hole = cut(switch_plan, depth: 5 mm)
+
+  // Way through for the three servo leads that come down from the turret
+  sketch lead_plan on xy(top_z + 1 mm) { outline = slot(from: [-41 mm, 38.6 mm], to: [-32 mm, 38.6 mm], width: 7.5 mm) }
+  servo_leads = cut(lead_plan, depth: 5 mm)
+
+  // Middle bolt and the turntable ring's screws
+  sketch middle_plan on xy(top_z + 1 mm) { outline = circle(d: 6.6 mm) }
+  middle_hole = cut(middle_plan, depth: 10 mm)
+  sketch middle_nut on xy(63.5 mm) { outline = ngon(6, across: 10.2 mm) }
+  middle_nut_pocket = cut(middle_nut, depth: 6 mm)
+  bearing_screws = hole(ribs.top, at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg), d: 2.6 mm)
+
+  // Windscreen opening in the slope: the battery plug and the USB socket are right behind it
+  let run = chin_y - brow_y
+  let rise = top_z - bend_z
+  let long = sqrt(run * run + rise * rise)
+  frame glass = place(origin: [0, -chin_y + run * 0.42, bend_z + rise * 0.42], z: [0, -rise / long, run / long], x: [1, 0, 0])
+  sketch glass_plan on glass { outline = rect(108 mm, 22 mm, corner: 6 mm) }
+  windscreen = cut(glass_plan, depth: 8 mm)
+
+  // Air in at the chin and the sides, out at the tail
+  sketch chin_vents on xz(92 mm) { outline = repeat(slot(from: [-3.5 mm, 13 mm], to: [3.5 mm, 26 mm], width: 5 mm), at: row(from: [-49.5 mm, 0], to: [49.5 mm, 0], count: 10)) }
+  chin_grille = cut(chin_vents, depth: 12 mm)
+  sketch tail_vents on xz(-90 mm) { outline = repeat(slot(from: [-3.5 mm, 33 mm], to: [3.5 mm, 50 mm], width: 5 mm), at: [[-49.5 mm, 0], [-38.5 mm, 0], [-27.5 mm, 0], [27.5 mm, 0], [38.5 mm, 0], [49.5 mm, 0]]) }
+  tail_grille = cut(tail_vents, depth: 12 mm)
+  sketch louvre_plan on yz { outline = repeat(slot(from: [-32 mm, 24 mm], to: [-23 mm, 45 mm], width: 5 mm), at: row(from: [0, 0], to: [55 mm, 0], count: 6)) }
+  louvres = cut(louvre_plan)
+
+  // Team name, sunk into the roof in front of the arm
+  sketch name_plan on xy(top_z) { words = text("PATHFINDERS", height: 10 mm, font: bold, at: [0, -65 mm], align: center) }
+  name = cut(name_plan, depth: 0.6 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [0, sy, 61.5 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame servo_axis = place(origin: [0, sy, 68 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn_axis = place(origin: [0, 0, 68 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_seat = place(origin: [swx, swy, top_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(ribs.top, at: [0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Blue wheel nut" {
+  bought
+  designation "17 mm hex wheel nut, blue anodised"
+  material "6061-T6"
+  mass 6 g
+  color "#3546b8"
+  // rough: shape read off the owner's photo
+  param width = 42 mm in 38..60 mm "Tyre width"
+  let face_z = width - 3.4 mm
+  // Blue wheel nut in the round recess
+  sketch nut_low on xy(face_z - 5 mm) { outline = circle(d: 20.5 mm) }
+  nut_flange = extrude(nut_low, 3 mm)
+  sketch nut_mid on xy(face_z - 2 mm) { outline = ngon(6, across: 17 mm) }
+  nut_hex = extrude(nut_mid, 5.5 mm)
+  sketch nut_top on xy(face_z + 3.5 mm) { outline = circle(d: 16 mm) }
+  nut_nose = extrude(nut_top, 5 mm, draft: 22 deg)
+  frame bore_mid = place(origin: [0, 0, width / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

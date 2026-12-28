@@ -1,0 +1,29 @@
+partdown 3
+part "H plate" {
+  bought
+  designation "Existing H plate, drill four 3.2 mm, five 4.3 mm holes and one 2.7 mm hole"
+  material "1018 steel"
+  color "#6d7278"
+  // rough: thickness and metal are guesses. The outline and clamp holes come from the owner's DXF.
+  param thick = 2 mm in 1.5..5 mm "Thickness"
+  param pcb_hole_d = 3.2 mm in 3..4 mm "New PCB holes"
+  sketch plan on xy {
+    outline = polygon([[87.5 mm, -92.59 mm], [87.5 mm, -52.59 mm], [57.5 mm, -52.59 mm], [57.28 mm, -50.3 mm], [57.28 mm, 52.59 mm], [87.5 mm, 52.59 mm], [87.5 mm, 92.59 mm], [-87.5 mm, 92.59 mm], [-87.5 mm, 52.59 mm], [-57.5 mm, 52.59 mm], [-57.26 mm, 51.81 mm], [-57.26 mm, -52.59 mm], [-87.5 mm, -52.59 mm], [-87.5 mm, -92.59 mm]])
+  }
+  plate = extrude(plan, thick)
+  // The 32 clamp holes already in the plate
+  clamp_holes = hole(plate.top, at: mirrored([[64.3 mm, 57.69 mm], [70.3 mm, 57.69 mm], [76.3 mm, 57.69 mm], [82.3 mm, 57.69 mm], [64.3 mm, 87.49 mm], [70.3 mm, 87.49 mm], [76.3 mm, 87.49 mm], [82.3 mm, 87.49 mm]], across: both), d: 3 mm)
+  // Four new holes for the PCB standoffs, 70 x 44.5 mm apart
+  pcb_holes = hole(plate.top, at: [[-15 mm, -42 mm], [55 mm, -42 mm], [-15 mm, 2.5 mm], [55 mm, 2.5 mm]], d: pcb_hole_d)
+  // Five new holes for the cover: three beside the motors, two between the front pair. A small one holds the front right foot
+  cover_holes = hole(plate.top, at: [[-43 mm, -44.2 mm], [43 mm, 44.2 mm], [-43 mm, 44.2 mm], [5.2 mm, -65.2 mm], [-5.2 mm, -65.2 mm]], d: 4.3 mm)
+  corner_hole = hole(plate.top, at: [[54.6 mm, -50.2 mm]], d: 2.7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [20 mm, -19.75 mm, 36 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply = place(origin: [-40.5 mm, 5 mm, 4.4 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame straps = place(origin: [0, 22 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_a = place(origin: [86 mm, -72.6 mm, 22.2 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_b = place(origin: [-86 mm, -72.6 mm, 22.2 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame motor_c = place(origin: [86 mm, 72.6 mm, 22.2 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame motor_d = place(origin: [-86 mm, 72.6 mm, 22.2 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

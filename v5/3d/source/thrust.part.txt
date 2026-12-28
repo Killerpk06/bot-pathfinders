@@ -1,0 +1,10 @@
+partdown 3
+part "Thrust ball bearing" {
+  bought
+  designation "F6-14M thrust ball bearing, 6 x 14 x 5"
+  mass 4 g
+  color "#d9dcdf"
+  sketch plan on xy { outline = circle(d: 14 mm) - circle(d: 6.1 mm) }
+  body = extrude(plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Cover bolts" {
+  bought
+  designation "5 x M4 x 12 low-head screws with M4 nuts and one 2.5 x 10 self-tapping screw"
+  mass 13 g
+  color "#c9ccd0"
+  let spots = [[-43 mm, -44.2 mm], [43 mm, 44.2 mm], [-43 mm, 44.2 mm], [5.2 mm, -65.2 mm], [-5.2 mm, -65.2 mm]]
+  sketch rod_plan on xy(0) { outline = repeat(circle(d: 3.9 mm), at: spots) }
+  rods = extrude(rod_plan, 12 mm)
+  sketch head_plan on xy(0) { outline = repeat(circle(d: 7.6 mm), at: spots) }
+  heads = extrude(head_plan, 2.2 mm, down: true)
+  sketch nut_plan on xy(7.4 mm) { outline = repeat(ngon(6, across: 7 mm), at: spots) }
+  nuts = extrude(nut_plan, 3.2 mm)
+  sketch small_plan on xy(0) { outline = circle(d: 2 mm, center: [54.6 mm, -50.2 mm]) }
+  small_rod = extrude(small_plan, 10 mm)
+  sketch small_head on xy(0) { outline = circle(d: 4.4 mm, center: [54.6 mm, -50.2 mm]) }
+  small_cap = extrude(small_head, 1.6 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

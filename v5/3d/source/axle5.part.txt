@@ -1,0 +1,15 @@
+partdown 3
+part "M5 axle bolt" {
+  bought
+  designation "M5 cap screw with nyloc nut"
+  mass 8 g
+  color "#c9ccd0"
+  param length = 12 mm in 10..50 mm "Grip length"
+  sketch rod_plan on xy { outline = circle(d: 5 mm) }
+  rod = extrude(rod_plan, length + 5 mm)
+  sketch head_plan on xy { outline = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm, down: true)
+  sketch nut_plan on xy(length) { outline = ngon(6, across: 8 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

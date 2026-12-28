@@ -1,0 +1,18 @@
+partdown 3
+part "Windscreen hatch" {
+  made by print(walls: 3, infill: 100)
+  material "TPU"
+  or made by print(process: "SLS"), material "TPU"
+  color "#c5ec3f"
+  // Soft hatch that presses into the nose. Pull it out to reach the battery plug and the USB socket.
+  param gap = 0.15 mm in 0..0.5 mm "Gap in the opening"
+  sketch lid_plan on xy { outline = rect(114 mm, 27.4 mm, corner: 8 mm) + rect(16 mm, 9 mm, center: [0, 12.2 mm], corner: 3 mm) }
+  lid = extrude(lid_plan, 1.4 mm)
+  // Rim fills the opening and its small bead snaps behind the wall
+  sketch rim_plan on xy { outline = rect(108 mm - 2 * gap, 22 mm - 2 * gap, corner: 6 mm) - rect(103 mm, 17 mm, corner: 4 mm) }
+  rim = extrude(rim_plan, 3.6 mm, down: true)
+  sketch bead_plan on xy(-1.9 mm) { outline = rect(80 mm, 22.9 mm) - rect(90 mm, 17 mm) }
+  bead = extrude(bead_plan, 1 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lid.top, at: [0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Turntable ring" {
+  made by print(walls: 5, infill: 100)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#3b434d"
+  // Bolted to the frame with 4 screws
+  // Wide greased ring under the turret takes the tilting load, so the servo shaft does not
+  sketch plan on xy(66 mm) { outline = circle(r: 32 mm) - circle(d: 6.6 mm) }
+  base_plate = extrude(plan, 1 mm)
+  sketch ring_plan on xy(66.5 mm) { outline = circle(r: 32 mm) - circle(r: 23 mm) - rect(40 mm, 10 mm, center: [0, 34.4 mm]) + circle(r: 11 mm) - circle(d: 6.6 mm) }
+  ring = extrude(ring_plan, 1.5 mm)
+  sketch post_plan on xy(68 mm) { outline = circle(r: 11 mm) - circle(d: 6.6 mm) }
+  post = extrude(post_plan, 2.8 mm)
+  sketch screw_plan on xy(68 mm) { outline = repeat(circle(d: 3.2 mm), at: ring(center: [0, 0], d: 38 mm, count: 4, start: 45 deg)) }
+  screws = cut(screw_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(base_plate.bottom, at: [0, 0])
+}

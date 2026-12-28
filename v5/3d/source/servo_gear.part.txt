@@ -1,0 +1,19 @@
+partdown 3
+part "Turning gear on servo" {
+  made by print(walls: 5, infill: 60)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // Same size as the gear on the turntable, so the arm turns as far as the servo, the other way round
+  sketch plan on xy {
+    toothed = gear(32, module: 2 mm, backlash: 0.25 mm, pressure_angle: 25 deg, turn: 5.625 deg)
+    outline = toothed - circle(d: 6.4 mm) - spin(circle(d: 2.9 mm, center: [7 mm, 0]), count: 4) - spin(circle(d: 13 mm, center: [20 mm, 0]), count: 6)
+  }
+  gear = extrude(plan, 5 mm)
+  // Screw heads sit below the top face, clear of the turret deck
+  sketch sink_plan on xy(5 mm) { outline = spin(circle(d: 6 mm, center: [7 mm, 0]), count: 4) }
+  sunk_heads = cut(sink_plan, depth: 2.8 mm)
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn = place(origin: [0, 0, -6.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(gear.bottom, at: [0, 0])
+}

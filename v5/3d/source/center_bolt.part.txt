@@ -1,0 +1,14 @@
+partdown 3
+part "Middle bolt" {
+  bought
+  designation "M6 x 20 button head bolt and nut with threadlocker, 4 x M3 x 8 pan head screws"
+  mass 9 g
+  color "#c9ccd0"
+  sketch shank_plan on xy(59 mm) { outline = circle(d: 6 mm) }
+  shank = extrude(shank_plan, 20 mm)
+  sketch head_plan on xy(79 mm) { outline = circle(d: 10.5 mm) }
+  head = extrude(head_plan, 3.3 mm)
+  sketch nut_plan on xy(58.5 mm) { outline = ngon(6, across: 10 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

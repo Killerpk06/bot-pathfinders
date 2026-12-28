@@ -55,6 +55,11 @@ Files: [Gerbers](pcb/racebot_carrier_gerbers.zip) · [schematic](pcb/racebot_car
 
 A sample arm with four MG995 servos, for pick-and-place events. It bolts to two small mounts at the front and comes off with four thumb screws. The final arm is still to be designed.
 
+## Next version: v5
+![v5 with the arm on its cover](v5/images/bot.jpg)
+
+A separate design, also not built yet: the BTS7960 chips sit on a smaller 78 x 52.5 mm board, and the top cover is also the base of a centred arm. See [`v5`](v5).
+
 ## Radio
 | Channel | Drive mode | Arm mode |
 |---|---|---|
@@ -80,6 +85,7 @@ Flash [`code/racebot_v3`](code/racebot_v3/racebot_v3.ino) from the Arduino IDE w
 | [`3d/cad`](3d/cad) | Assembly STEP and plate drawing with the PCB holes |
 | [`3d/source`](3d/source) | Editable part files |
 | [`tools`](tools) | Scripts that generate and check the PCB |
+| [`v5`](v5) | Next version: PCB v5.2, cover-base arm, firmware |
 | [`docs`](docs) | Build guide and pictures |
 
 ## Where it started
