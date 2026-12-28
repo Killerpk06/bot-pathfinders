@@ -170,7 +170,7 @@ for c in range(4): text(f'S{c+1}', 40.6+3.3*c, 51.45, .7)
 for w, t in enumerate(['S','+','-']): text(t, 53.0, 53.2+2.54*w, .8)
 for k, t in enumerate(['R','-','G','B']): text(t, 72.6, 37.0+2.3*k, .8)
 text('SERVOS', 58.6, 58.8, .8) if False else None
-text('racebot v5.3', 39, 7.9, 1.0, pcbnew.B_SilkS); text('XT60  3S ONLY', 15.2, 5.6, .8, pcbnew.B_SilkS)
+text('racebot v5.3', 39, 23.2, 1.0, pcbnew.B_SilkS); text('XT60  3S ONLY', 15.2, 5.6, .8, pcbnew.B_SilkS)
 for (o, X, Y, s_), t in zip(CH, ['RIGHT +','RIGHT -','LEFT +','LEFT -']): text(t, X+s_*1.6, Y, 1.0, pcbnew.B_SilkS)
 text('ARM BUCK', 20.1, 53.6, .8, pcbnew.B_SilkS)
 for f in b.GetFootprints():

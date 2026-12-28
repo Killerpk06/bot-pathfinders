@@ -1,7 +1,7 @@
 # Adds the team crest to the back silkscreen. Copper is not touched.
 import pcbnew,cv2,numpy as np,sys
 F='racebot_carrier.kicad_pcb'; b=pcbnew.LoadBoard(F); OX,OY=100,60
-CX,CY,WID=39.0,19.6,17.4     # centre and width in board mm
+CX,CY,WID=39.0,11.6,17.4     # centre and width in board mm
 im=cv2.imread('logo.png',cv2.IMREAD_UNCHANGED); a=im[:,:,3].astype(float)/255*im[:,:,:3].mean(2)/255
 U=4; a=cv2.resize(a,None,fx=U,fy=U,interpolation=cv2.INTER_CUBIC); m=(a>.45).astype(np.uint8)
 s=WID/(im.shape[1]*U)        # mm per pixel
