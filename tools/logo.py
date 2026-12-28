@@ -1,4 +1,4 @@
-# Adds the team crest to the front and back silkscreen. Copper is not touched.
+# Adds the team crest to the front silkscreen. Copper is not touched.
 import pcbnew,cv2,numpy as np,sys
 F='racebot_carrier.kicad_pcb'; b=pcbnew.LoadBoard(F); OX,OY=100,60
 IM=cv2.imread('logo.png',cv2.IMREAD_UNCHANGED); A=IM[:,:,3].astype(float)/255*IM[:,:,:3].mean(2)/255
@@ -27,5 +27,4 @@ def crest(CX,CY,WID,SIDE,LAY):
 
     print('shapes',n)
 crest(39.0,22.6,14.9,1,pcbnew.F_SilkS)    # under the ESP32
-crest(39.0,11.6,17.4,-1,pcbnew.B_SilkS)
 pcbnew.SaveBoard(F,b)
