@@ -122,7 +122,7 @@ for ref, val, x, y, r, a, z in [('R4','10k IN',48.1,34.13,0,'BUF1','IN1'),('R5',
 lib('Capacitor_THT', 'CP_Radial_D10.0mm_P5.00mm', 'C1', '470uF 25V battery bulk', 22.1, 46.3, 180, {'1':'+BATT','2':'GND'})
 
 # ---- MP1584 module beside the ESP32, lying flat. Input at the bottom, 5 V output at the top ----
-MX, MY = 53.6, 33.6     # 17 wide, 22 tall
+MX, MY = 54.1, 33.6     # 17 wide, 22 tall
 U2P = [(1, MX+2.2, MY+20.0, '+BATT'), (2, MX+14.8, MY+20.0, 'GND'), (3, MX+2.2, MY+2.0, '+5V'), (4, MX+14.8, MY+2.0, 'GND')]
 custom('U2', 'MP1584EN module set to 5V', [(n, x, y, 3.4, 3.4, 1.2, m, 'r' if m != 'GND' else 'o') for n, x, y, m in U2P])
 u2 = [f for f in b.GetFootprints() if f.GetReference() == 'U2'][0]
