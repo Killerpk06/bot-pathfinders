@@ -1,0 +1,29 @@
+partdown 3
+part "Side body post" {
+  made by print(walls: 4, infill: 60)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // Screwed to the steel plate from below. The cover drops over its pin, and a clip through the pin locks it.
+  // why: the owner saw that hooks held only by their bend could come out, so the cover is now pinned
+  param shoulder = 54.2 mm in 50..58 mm "Height under the roof"
+  param pin_w = 6.4 mm in 5..8 mm "Pin width"
+  param clip_z = 61 mm in 60..63 mm "Clip hole height"
+  param clip_d = 2.2 mm in 1.6..3 mm "Clip hole"
+  // One flat outline, so it prints lying down with its layers along the pull
+  sketch side on xz(-9 mm) {
+    column = polygon([[-6.8 mm, 2 mm], [6.8 mm, 2 mm], [6.8 mm, 14 mm], [5 mm, 22 mm], [5 mm, shoulder], [-5 mm, shoulder], [-5 mm, 22 mm], [-6.8 mm, 14 mm]])
+    pin = polygon([[-pin_w / 2, shoulder - 4 mm], [pin_w / 2, shoulder - 4 mm], [pin_w / 2, clip_z + 2.4 mm], [pin_w / 2 - 1 mm, clip_z + 3.6 mm], [1 mm - pin_w / 2, clip_z + 3.6 mm], [-pin_w / 2, clip_z + 2.4 mm]])
+    outline = column + pin - circle(d: clip_d, center: [0, clip_z])
+  }
+  post = extrude(side, 14.3 mm)
+  // Slims the pin so a common body clip reaches through
+  sketch slim on yz { outline = rect(12 mm, 30 mm, center: [6.3 mm, shoulder + 11 mm]) }
+  slim_pin = cut(slim)
+  // M4 screw from below into a nut pushed in from the side
+  screw = hole(post.bottom, at: [0, 0], d: 4.4 mm, depth: 11 mm)
+  sketch nut_plan on xy(8.9 mm) { outline = rect(12 mm, 7.2 mm, center: [1.6 mm, 0]) }
+  nut_pocket = cut(nut_plan, depth: 3.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(post.end, at: [0, 0])
+}

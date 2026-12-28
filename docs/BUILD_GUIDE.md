@@ -1,6 +1,6 @@
 # Build guide
 
-Nothing here has been built or driven yet. Have someone qualified check it before you run it. Printing, fitting the cover and the arm's limits are in the [3D notes](../3d/README.md).
+Nothing here has been built or driven yet. Have someone qualified check it before you run it. This page covers the electronics, which both versions share. Printing, drilling and fitting are in the [racing](../racing/README.md) and [gripper](../gripper/README.md) notes.
 
 ## Check before you spend money
 1. **Plate:** measure its thickness. The design assumes 2 mm.
@@ -51,4 +51,4 @@ If the wheels stop turning, let go of the throttle within a second or two. A chi
 ## First power-up
 1. Without the ESP32: plug in the battery through a 1 A fuse and switch on. Check XT60 polarity, then 5.0 V between 5V and G on the ELRS plug.
 2. Power off, plug in the ESP32 and load `code/racebot_v5_2`.
-3. Wheels off the ground, arm servos unplugged. Test the arm switch and both directions, and check that the motors stop when the radio is turned off.
+3. For racing, set `ARM_FITTED` to `false` before loading. Wheels off the ground, arm servos unplugged. Test the arm switch and both directions, and check that the motors stop when the radio is turned off.

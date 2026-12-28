@@ -1,0 +1,13 @@
+partdown 3
+part "PCB v5.2" {
+  bought
+  designation "Race bot PCB v5.2, 78 x 52.5 mm, 2 oz copper"
+  mass 24 g
+  color "#1c3a5e"
+  // Origin in the middle of the board's underside. The USB and XT60 edge faces the nose, toward -Y.
+  let spots = mirrored([[35 mm, 22.25 mm]], across: both)
+  sketch plan on xy { outline = rect(78 mm, 52.5 mm, corner: 2 mm) }
+  board = extrude(plan, 1.6 mm)
+  screws = hole(board.top, at: spots, d: 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

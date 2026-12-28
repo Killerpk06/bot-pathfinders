@@ -1,0 +1,15 @@
+partdown 3
+part "Post screws" {
+  bought
+  designation "4 x M4 x 12 low-head screws with M4 nuts"
+  mass 10 g
+  color "#c9ccd0"
+  let spots = [[43 mm, 44.2 mm], [-43 mm, 44.2 mm], [5.2 mm, -65.2 mm], [-5.2 mm, -65.2 mm]]
+  sketch rod_plan on xy(0) { outline = repeat(circle(d: 3.9 mm), at: spots) }
+  rods = extrude(rod_plan, 12 mm)
+  sketch head_plan on xy(0) { outline = repeat(circle(d: 7.6 mm), at: spots) }
+  heads = extrude(head_plan, 2.2 mm, down: true)
+  sketch nut_plan on xy(5.6 mm) { outline = repeat(polygon([[4.04 mm, 0], [2.02 mm, 3.5 mm], [-2.02 mm, 3.5 mm], [-4.04 mm, 0], [-2.02 mm, -3.5 mm], [2.02 mm, -3.5 mm]]), at: spots) }
+  nuts = extrude(nut_plan, 3.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

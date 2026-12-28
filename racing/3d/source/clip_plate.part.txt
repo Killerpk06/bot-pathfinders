@@ -1,0 +1,13 @@
+partdown 3
+part "Clip plate" {
+  made by print(walls: 4, infill: 100)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // Glued to the roof round a pin. It spreads the clip's pull over the soft cover. Origin at the pin.
+  param t = 2 mm in 1.6..2.4 mm "Thickness"
+  sketch plan on xy { outline = rect(22 mm, 26 mm, center: [0, 4 mm], corner: 4 mm) - rect(7.4 mm, 6.6 mm, corner: 0.6 mm) }
+  plate = extrude(plan, t)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [9 mm, 9 mm])
+}

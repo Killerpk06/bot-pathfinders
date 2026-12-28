@@ -1,4 +1,7 @@
-# Pathfinders race bot: top cover that is also the arm base
+# Gripper version (PCB v5.2)
+
+![Cover and arm lifted off the chassis](images/lift.jpg)
+
 
 One PETG print closes the bot and carries the centred arm. It is screwed straight to the steel plate. PCB v5.2 sits inside.
 
@@ -6,7 +9,7 @@ Nothing here has been built. All results are from simulation. Have someone quali
 
 ## New holes in the steel plate
 
-Measured from the plate's centre, seen from above with the front edge at the bottom. x runs to the right, y minus is towards the front. `plate_holes.dxf` has the same holes, drawn the same way round.
+Measured from the plate's centre, seen from above with the front edge at the bottom. x runs to the right, y minus is towards the front. [`plate_holes.dxf`](3d/cad/plate_holes.dxf) has the same holes, drawn the same way round.
 
 | For | Drill | x, y in mm |
 |---|---|---|
@@ -65,3 +68,7 @@ Not simulated: screws pulling out, crashes, repeated knocks, heat, and play in t
 - Low down, turn the arm at most 10 degrees each way. At 200 mm reach or more, 20 degrees.
 - Raise the arm fully before turning it to 45 degrees.
 - `racebot_v5_2.ino` does not know these limits or this arm's linkage. Do not run this arm on it until the limits are added.
+
+## Swapping to the racing version
+
+The plate, tray and board stay. Take the four servo plugs and the switch lead off, undo the six cover screws from below, lift the cover and arm off, then fit the [racing version's](../racing/README.md) three posts and cover. The posts use four of the same holes.

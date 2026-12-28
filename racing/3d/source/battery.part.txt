@@ -1,0 +1,15 @@
+partdown 3
+part "3S LiPo battery" {
+  bought
+  designation "3S 2200 mAh 35C LiPo, XT60"
+  mass 185 g
+  color "#f2a33a"
+  // rough: typical size of the recommended pack
+  param length = 106 mm in 90..110 mm "Length"
+  param width = 35 mm in 28..36 mm "Width"
+  param height = 25 mm in 18..28 mm "Height"
+  sketch plan on xy(4.4 mm) { outline = rect(width, length, center: [8 mm, -3 mm], corner: 3 mm) }
+  pack = extrude(plan, height)
+  soft = fillet(edges(pack.top, pack.sides), 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

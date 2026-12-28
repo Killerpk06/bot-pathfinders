@@ -4,42 +4,51 @@
 <img src="https://img.shields.io/badge/ESP32-DevKit_V1-0a0c10?style=for-the-badge&labelColor=c8f53c">
 <img src="https://img.shields.io/badge/ELRS-2.4_GHz-0a0c10?style=for-the-badge&labelColor=c8f53c">
 <img src="https://img.shields.io/badge/DRIVE-4x_Johnson_600_rpm-0a0c10?style=for-the-badge&labelColor=c8f53c">
-<img src="https://img.shields.io/badge/ARM-4x_MG995-0a0c10?style=for-the-badge&labelColor=c8f53c">
 <img src="https://img.shields.io/badge/PCB-v5.2_KiCad_7-0a0c10?style=for-the-badge&labelColor=c8f53c">
+<img src="https://img.shields.io/badge/BODY-3D_printed-0a0c10?style=for-the-badge&labelColor=c8f53c">
 </p>
 
-Team Pathfinders' 4WD bot with a gripper arm in the middle. The top cover is also the arm's base and screws straight to the steel chassis. The motor drivers sit directly on one small board.
+Team Pathfinders' 4WD bot, in two versions that share one steel plate, one board and the same electronics:
 
-> **Status: designed and simulated, not built yet.** The pictures of the bot are 3D renders. Read the [build guide](docs/BUILD_GUIDE.md) before ordering, printing or drilling, and have someone qualified check it before you run it.
-
-<p align="center"><img src="docs/images/turntable.gif" alt="The bot turning as its cover and arm lift off" width="640"></p>
-
-## Arm on the cover
-| Fitted | Lifted off |
+| [Racing version](racing) | [Gripper version](gripper) |
 |---|---|
-| ![Bot from the side](docs/images/side.jpg) | ![Cover and arm lifted off the chassis](docs/images/lift.jpg) |
+| ![Racing version](racing/images/hero.jpg) | ![Gripper version](gripper/images/side.jpg) |
+| Light clip-on cover, drives on its back too | Arm in the middle, its base is the top cover |
 
-One PETG print closes the bot and carries the arm. In simulation:
+> **Status: designed and simulated, not built yet.** The pictures of the new bot are 3D renders. Read the [build guide](docs/BUILD_GUIDE.md) before ordering, printing or drilling, and have someone qualified check it before you run it.
 
-| Test | Result |
+## Racing version
+<p align="center"><img src="racing/images/turntable.gif" alt="The racing version turning as its cover lifts off" width="640"></p>
+
+| Cover off | Upside down |
 |---|---|
-| Pick up a 150 g cube, drive, brake, place it | Works, tilts under 1° |
-| Lift 300 g at 225 mm reach, swing 45° each way | Works |
-| Sprint and stop dead, arm folded, 150 g | Tilts 3° |
-| Same stop, arm folded, 300 g | Tilts 18°, then settles |
-| Same stop, arm held high, 150 g | Tilts 76°, nearly falls over |
+| ![Racing version with the cover lifted off](racing/images/lift.jpg) | ![Racing version driving upside down](racing/images/flip.jpg) |
 
-**Fold the arm before driving fast.** The other limits are in the [3D notes](3d/README.md).
+- The 105 mm wheels stand taller than the body on both sides, so it is meant to keep driving after it topples. One switch on the radio swaps forward and reverse.
+- The cover drops over three posts and is locked by three spring clips, as on RC car bodies. Pull the clips and lift: no tools.
+- In simulation it drives a race run, clears a 107 mm ramp, and lands on its back and drives on.
+- **Don't lift the bot by its cover.** The soft cover folds.
+
+Files, printing and test results: [racing notes](racing/README.md)
+
+## Gripper version
+<p align="center"><img src="gripper/images/turntable.gif" alt="The gripper version turning as its cover and arm lift off" width="640"></p>
+
+- One PETG print closes the bot, carries the arm and screws straight to the steel plate.
+- In simulation it picks up a 150 g cube, drives, brakes and places it, and lifts 300 g at 225 mm reach.
+- **Fold the arm before driving fast.** Braking hard with it held high nearly tips the bot over.
+
+Files, printing, limits and test results: [gripper notes](gripper/README.md)
 
 ## Inside
-![Bot with the cover and arm removed](docs/images/open.jpg)
+![Racing version with the cover off](racing/images/open.jpg)
 
 Board, battery, buck and receiver sit low between the motors. Wires are not in the model.
 
 ## Main board, v5.2
 ![Board, front and back](docs/images/pcb.jpg)
 
-78 x 52.5 mm, two layers, **2 oz copper**.
+78 x 52.5 mm, two layers, **2 oz copper**. Both versions use it.
 
 | | |
 |---|---|
@@ -61,22 +70,23 @@ Files: [Gerbers](pcb/racebot_v5_2_gerbers.zip) · [schematic](pcb/racebot_v5_2_s
 | CH3 | Steering sensitivity | Elbow |
 | CH4 | Arm / disarm | Arm / disarm |
 | CH5 | Low = drive | High = arm |
+| CH6 | Upside-down (racing) | |
 | CH7 | | Gripper |
 
-LED: red = no radio, blue = disarmed, green = drive, yellow = arm.
+LED: red = no radio, blue = disarmed, green = drive, purple = upside-down, yellow = arm.
 
 Flash [`code/racebot_v5_2`](code/racebot_v5_2/racebot_v5_2.ino) from the Arduino IDE with the **AlfredoCRSF** and **ESP32Servo** libraries.
 
-> **The code still has the joint limits of an older arm.** Leave the arm servos unplugged until this arm's limits are added.
+- **Racing:** set `ARM_FITTED` to `false`.
+- **Gripper:** the code still has the joint limits of an older arm. Leave the arm servos unplugged until this arm's limits are added.
 
 ## What's here
 | Folder | Contents |
 |---|---|
-| [`code`](code) | ESP32 firmware |
+| [`racing`](racing) | Racing version: notes, print files, CAD, editable parts |
+| [`gripper`](gripper) | Gripper version: notes, print files, CAD, editable parts |
 | [`pcb`](pcb) | KiCad files, Gerbers, schematic, parts list, STEP |
-| [`3d/print`](3d/print) | Print plates and STL files |
-| [`3d/cad`](3d/cad) | Assembly STEP, cover STEP, hole template for the plate |
-| [`3d/source`](3d/source) | Editable part files |
+| [`code`](code) | ESP32 firmware for both versions |
 | [`tools`](tools) | Scripts that generate and check the PCB |
 | [`docs`](docs) | Build guide and pictures |
 

@@ -1,0 +1,32 @@
+partdown 3
+part "Front body post" {
+  made by print(walls: 4, infill: 60)
+  material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  color "#ff6b4a"
+  // Stands between the front motors on two screws. Its pin and clip lock the front of the cover.
+  param shoulder = 54.2 mm in 50..58 mm "Height under the roof"
+  param pin_w = 6.4 mm in 5..8 mm "Pin width"
+  param clip_z = 61 mm in 60..63 mm "Clip hole height"
+  param clip_d = 2.2 mm in 1.6..3 mm "Clip hole"
+  sketch face on xz(60.4 mm) {
+    column = polygon([[-11 mm, 2 mm], [11 mm, 2 mm], [11 mm, 13 mm], [5 mm, 24 mm], [5 mm, shoulder], [-5 mm, shoulder], [-5 mm, 24 mm], [-11 mm, 13 mm]])
+    pin = polygon([[-pin_w / 2, shoulder - 4 mm], [pin_w / 2, shoulder - 4 mm], [pin_w / 2, clip_z + 2.4 mm], [pin_w / 2 - 1 mm, clip_z + 3.6 mm], [1 mm - pin_w / 2, clip_z + 3.6 mm], [-pin_w / 2, clip_z + 2.4 mm]])
+    outline = column + pin
+  }
+  post = extrude(face, 10.5 mm)
+  // Leaves room for the slope of the nose, and slims the pin for the clip
+  sketch slim on yz { outline = rect(10 mm, 30 mm, center: [-71 mm, shoulder + 7 mm]) }
+  slim_pin = cut(slim)
+  // The clip goes across the car here, clear of the nose slope
+  sketch clip_plan on yz { outline = circle(d: clip_d, center: [-63.2 mm, clip_z]) }
+  clip_hole = cut(clip_plan)
+  // Two M4 screws from below into nuts pushed in from the sides
+  let screws = [[5.2 mm, -65.2 mm], [-5.2 mm, -65.2 mm]]
+  sketch screw_plan on xy(13 mm) { outline = repeat(circle(d: 4.4 mm), at: screws) }
+  screw_holes = cut(screw_plan, depth: 12 mm)
+  sketch nut_plan on xy(8.9 mm) { outline = repeat(rect(12 mm, 7.2 mm), at: [[6.9 mm, -65.2 mm], [-6.9 mm, -65.2 mm]]) }
+  nut_pockets = cut(nut_plan, depth: 3.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(post.start, at: [0, 0])
+}
