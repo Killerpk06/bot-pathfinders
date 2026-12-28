@@ -217,11 +217,11 @@ for (out, X, Y, s_) in CH:
 zone('VSERVO', F_Cu, [(58.6,43.3),(62.6,43.3),(62.6,43.75),(69.8,43.75),(69.8,30.6),(72.45,30.6),(72.45,44.9),(70.2,46.4),(67.2,46.4),(67.2,49.0),(63.2,49.0),(62.6,47.4),(58.6,47.4)], 6, True, 'VSERVO')
 zone('GND', B_Cu, R4(E,E,W-E,H-E), 0, False, 'GND_BOTTOM'); zone('GND', F_Cu, R4(E,E,W-E,H-E), 0, False, 'GND_TOP')
 b.BuildConnectivity()
-pcbnew.SaveBoard('/home/claude/rb52/racebot_carrier.kicad_pcb', b)
+pcbnew.SaveBoard('racebot_carrier.kicad_pcb', b)
 if '--dsn' in sys.argv:
-    print('dsn', pcbnew.ExportSpecctraDSN(b, '/home/claude/rb52/r.dsn'))
+    print('dsn', pcbnew.ExportSpecctraDSN(b, 'r.dsn'))
     import re
-    t = open('/home/claude/rb52/r.dsn').read(); i = t.index('(class kicad_default'); j = t.index('(circuit', i)
+    t = open('r.dsn').read(); i = t.index('(class kicad_default'); j = t.index('(circuit', i)
     names = t[i:j]; wide = [n for n in ('+5V','+3V3') if re.search(r'(?<=\s)"?'+re.escape(n)+r'"?(?=\s)', names)]
     for n in wide: names = re.sub(r'(?<=\s)"?'+re.escape(n)+r'"?(?=\s)', '', names, count=1)
     k = t.index('(rule', j); d = 0; e = i
@@ -229,4 +229,4 @@ if '--dsn' in sys.argv:
         d += {'(':1, ')':-1}.get(t[e], 0); e += 1
         if d == 0: break
     tail = t[j:e]; t = t[:i] + names + tail + '\n    (class power "" ' + ' '.join(wide) + ' ' + re.sub(r'\(width \d+(\.\d+)?\)', '(width 500)', tail) + t[e:]
-    open('/home/claude/rb52/r.dsn','w').write(t); print('wide', wide)
+    open('r.dsn','w').write(t); print('wide', wide)

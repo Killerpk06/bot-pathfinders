@@ -1,5 +1,5 @@
 import pcbnew,numpy as np,cv2
-b=pcbnew.LoadBoard('/home/claude/rb52/racebot_carrier.kicad_pcb'); S=20
+b=pcbnew.LoadBoard('racebot_carrier.kicad_pcb'); S=20
 n=lambda p:[round((pcbnew.ToMM(p.x)-100)*S),round((pcbnew.ToMM(p.y)-60)*S)]
 def mask(net,layer):
     im=np.zeros((60*S,90*S),np.uint8)

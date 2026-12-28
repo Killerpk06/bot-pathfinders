@@ -1,10 +1,10 @@
 import pcbnew,subprocess,json
 from pcbnew import VECTOR2I,FromMM
-F='/home/claude/rb52/racebot_carrier.kicad_pcb'
+F='racebot_carrier.kicad_pcb'
 b=pcbnew.LoadBoard(F)
 import re
 def ses(b):
-    t=open('/home/claude/rb52/r.ses').read(); t=t[t.index('(routes'):]
+    t=open('r.ses').read(); t=t[t.index('(routes'):]
     res=float(re.search(r'resolution um (\d+)',t).group(1)); k=1000/res  # units -> nm
     toks=re.findall(r'"[^"]*"|[()]|[^\s()]+',t); pos=0
     def parse():
