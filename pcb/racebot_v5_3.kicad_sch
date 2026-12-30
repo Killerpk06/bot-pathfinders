@@ -11966,7 +11966,7 @@
 				)
 			)
 		)
-		(property "Value" "10k IN"
+		(property "Value" "4K7 IN"
 			(at 170.18 37.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12620,7 +12620,7 @@
 				)
 			)
 		)
-		(property "Value" "10k IN"
+		(property "Value" "4K7 IN"
 			(at 170.18 82.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12932,7 +12932,7 @@
 				)
 			)
 		)
-		(property "Value" "10k IN"
+		(property "Value" "4K7 IN"
 			(at 170.18 125.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13658,7 +13658,7 @@
 				)
 			)
 		)
-		(property "Value" "10k IN"
+		(property "Value" "4K7 IN"
 			(at 170.18 169.99 0)
 			(show_name no)
 			(do_not_autoplace no)
